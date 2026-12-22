@@ -35,7 +35,7 @@ footer{margin-top:25px;color:#666;font-size:.88rem}
 </head>
 <body>
 
-<audio id="weddingSong" src="Bik%C3%AA%20bxam%20linn%20%C5%9Fahe%20u%20govnda%20_mergasor%20_haval%20ibrahim%20_oz3n(MP3).mp3" loop preload="auto" playsinline></audio>
+<audio id="weddingSong" src="song.mp3" loop preload="auto" playsinline></audio>
 <button id="mBtn" class="music-float" onclick="toggleSong()">🎵 بیکێ بخەملینن - هەڤال ئیبراهیم</button>
 
 <div class="wrap">
@@ -51,7 +51,7 @@ footer{margin-top:25px;color:#666;font-size:.88rem}
     <h2>دەمێ مای بۆ شەهیانێ</h2>
     <div class="timer">
       <div class="t-box"><span id="d">06</span><small>ڕۆژ</small></div>
-      <div class="t-box"><span id="h">18</span><small>دەمژمێر</small></div>
+      <div class="t-box"><span id="h">17</span><small>دەمژمێر</small></div>
       <div class="t-box"><span id="m">00</span><small>خولەک</small></div>
       <div class="t-box"><span id="s">00</span><small>چرکە</small></div>
     </div>
@@ -97,7 +97,7 @@ function toggleSong() {
       btn.textContent = "⏸ ڕاگرتنا سترانێ";
       btn.classList.add("on");
     }).catch(() => {
-      alert("هیڤیە دەنگێ مۆبایلێ بلند بکە");
+      alert("هیڤیە ١ خولەکێ چاڤەڕێ بە یان دەنگێ مۆبایلێ بلند بکە");
     });
   } else {
     song.pause();
