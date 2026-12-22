@@ -3,178 +3,261 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>بانگهێشتناما شەهیانا Rahman & Soraya</title>
+    <title>شەهیانا Rahman & Soraya</title>
     <style>
         @import url('https://googleapis.com');
-        
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
         body {
-            margin: 0;
-            padding: 15px;
             font-family: 'Noto Kufi Arabic', sans-serif;
-            background: linear-gradient(135deg, #fdfbf7 0%, #f4ebd9 100%);
-            color: #333;
+            background-color: #1c1815;
+            color: #f5efe6;
+            overflow-x: hidden;
+        }
+
+        /* بەشێ زەرفێ نامێ (Envelope Screen) */
+        #envelope-screen {
+            position: fixed;
+            inset: 0;
+            background: linear-gradient(rgba(20, 16, 13, 0.75), rgba(20, 16, 13, 0.85)), 
+                        url('https://unsplash.com') center/cover;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            z-index: 9999;
+            transition: opacity 0.8s ease, visibility 0.8s;
+            text-align: center;
+            padding: 20px;
+        }
+        #envelope-screen.hidden {
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+        }
+        .env-title { font-size: 16px; color: #d4af37; margin-bottom: 10px; }
+        .env-names {
+            font-family: 'Playfair Display', serif;
+            font-size: 38px;
+            color: #fff;
+            margin-bottom: 8px;
+            direction: ltr;
+        }
+        .env-date { font-size: 16px; letter-spacing: 3px; color: #e0d6c8; margin-bottom: 35px; direction: ltr; }
+
+        /* دیزاینا زەرفی */
+        .envelope-wrapper {
+            width: 280px;
+            height: 180px;
+            background: #e8dcc8;
+            position: relative;
+            border-radius: 6px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.6);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: transform 0.3s ease;
+        }
+        .envelope-wrapper:hover { transform: scale(1.04); }
+        .envelope-flap {
+            position: absolute;
+            top: 0; left: 0;
+            width: 0; height: 0;
+            border-left: 140px solid transparent;
+            border-right: 140px solid transparent;
+            border-top: 100px solid #d5c4a8;
+        }
+        .wax-seal {
+            width: 58px;
+            height: 58px;
+            background: #6e352c;
+            border: 2px solid #d4af37;
+            border-radius: 50%;
+            color: #f5efe6;
+            font-family: 'Playfair Display', serif;
+            font-size: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 2;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.4);
+        }
+        .open-hint {
+            margin-top: 25px;
+            font-size: 14px;
+            color: #d4af37;
+            animation: bounce 1.5s infinite;
+        }
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(6px); }
+        }
+
+        /* بەشێ سەرەکی (وێنەیێ بیک و زاڤایان) */
+        .hero-section {
+            min-height: 100vh;
+            background: linear-gradient(to bottom, rgba(0,0,0,0.25) 0%, rgba(28,24,21,0.95) 95%),
+                        url('https://unsplash.com') center/cover;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            align-items: center;
+            text-align: center;
+            padding: 40px 20px;
+        }
+        .hero-sub { font-size: 15px; color: #e8dcc8; margin-bottom: 10px; }
+        .hero-names {
+            font-family: 'Playfair Display', serif;
+            font-size: 42px;
+            color: #fff;
+            margin-bottom: 12px;
+            direction: ltr;
+        }
+        .hero-invite { font-size: 16px; color: #d4af37; margin-bottom: 15px; }
+        .hero-meta { font-size: 14px; color: #ccc; direction: ltr; }
+
+        /* بەشێ پێزانین و هژمارتنا دەمی */
+        .details-section {
+            padding: 40px 20px;
+            max-width: 500px;
+            margin: 0 auto;
             text-align: center;
         }
-        .container {
-            max-width: 500px;
-            margin: 15px auto;
-            background: #ffffff;
-            border-radius: 20px;
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
-            border: 2px solid #d4af37;
-            padding: 30px 20px;
-        }
-        .bismillah {
-            color: #c59b27;
-            font-size: 16px;
-            font-weight: 600;
-            margin-bottom: 15px;
-        }
-        .intro-text {
-            font-size: 15px;
-            color: #555;
-            line-height: 1.8;
-            margin-bottom: 20px;
-        }
-        .couple-names {
-            font-size: 32px;
-            font-weight: 700;
-            color: #b8860b;
-            margin: 20px 0;
-            direction: ltr;
-            font-family: Georgia, serif;
-            letter-spacing: 1px;
-        }
-        .details-box {
-            background: #fcf9f2;
-            border: 1.5px dashed #d4af37;
-            border-radius: 15px;
-            padding: 20px 15px;
-            margin: 20px 0;
+        .card-box {
+            background: #26201c;
+            border: 1px solid #4a3f35;
+            border-radius: 16px;
+            padding: 25px 15px;
+            margin-bottom: 25px;
             line-height: 2.2;
-            font-size: 15px;
         }
-        .detail-item {
-            margin: 8px 0;
-            color: #2c2c2c;
-            font-weight: 600;
-        }
+        .card-box div { font-size: 15px; margin: 6px 0; }
+        .gold-text { color: #d4af37; font-weight: 700; }
+
         .countdown {
             display: flex;
-            justify-content: space-between;
-            gap: 8px;
-            margin: 25px 0;
+            gap: 10px;
             direction: ltr;
+            margin: 25px 0;
         }
         .time-box {
             flex: 1;
-            background: #d4af37;
-            color: white;
+            background: #2e2620;
+            border: 1px solid #d4af37;
             padding: 12px 5px;
             border-radius: 12px;
-            box-shadow: 0 4px 10px rgba(212, 175, 55, 0.3);
         }
-        .time-number {
-            font-size: 22px;
-            font-weight: 700;
-            display: block;
+        .time-num { font-size: 22px; font-weight: bold; color: #d4af37; display: block; }
+        .time-lbl { font-size: 12px; color: #ccc; }
+
+        /* بەشێ هۆلا نیوستایل */
+        .venue-section {
+            position: relative;
+            height: 380px;
+            background: linear-gradient(rgba(0,0,0,0.45), rgba(0,0,0,0.75)),
+                        url('https://unsplash.com') center/cover;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 20px;
+            border-top: 2px solid #d4af37;
+            border-bottom: 2px solid #d4af37;
         }
-        .time-label {
-            font-size: 12px;
-            margin-top: 4px;
-            display: block;
-        }
-        .footer-info {
-            margin-top: 25px;
-            padding-top: 15px;
-            border-top: 1px solid #eee;
-            font-size: 14px;
-            color: #444;
-            line-height: 1.9;
-        }
-        .phone-numbers {
-            margin-top: 8px;
-            direction: ltr;
-            font-weight: 700;
-            color: #b8860b;
-            font-size: 15px;
-        }
-        .phone-numbers a {
-            color: #b8860b;
+        .venue-label { font-size: 14px; color: #d4af37; margin-bottom: 8px; }
+        .venue-title { font-family: 'Playfair Display', serif; font-size: 32px; color: #fff; margin-bottom: 8px; }
+        .venue-city { font-size: 16px; color: #e8dcc8; margin-bottom: 20px; }
+        .map-btn {
+            display: inline-block;
+            padding: 10px 24px;
+            border: 1px solid #fff;
+            color: #fff;
             text-decoration: none;
-            margin: 0 6px;
+            font-size: 14px;
+            border-radius: 4px;
+            transition: 0.3s;
         }
+        .map-btn:hover { background: #d4af37; border-color: #d4af37; color: #1c1815; }
+
+        /* بەشێ دوماهیێ (وێنەگر و تەلەفۆن) */
+        .footer {
+            text-align: center;
+            padding: 30px 20px;
+            font-size: 14px;
+            color: #bbaea0;
+            line-height: 2;
+        }
+        .footer a { color: #d4af37; text-decoration: none; font-weight: bold; margin: 0 8px; }
     </style>
 </head>
 <body>
 
-<div class="container">
-    <div class="bismillah">ب ناڤێ خودایێ مەزن و دلوڤان</div>
-    
-    <div class="intro-text">
-        ب خۆشی و شادی ڤە، ئەم بانگهێشتا هەوە یێن هێژا دکەین بۆ ئامادەبوونێ د ئاهەنگا شەهیانا
+    <!-- زەرفێ نامێ -->
+    <div id="envelope-screen" onclick="openInvitation()">
+        <div class="env-title">بانگهێشتناما شەهیانێ</div>
+        <div class="env-names">Rahman & Soraya</div>
+        <div class="env-date">29 / 12 / 2026</div>
+        
+        <div class="envelope-wrapper">
+            <div class="envelope-flap"></div>
+            <div class="wax-seal">&amp;</div>
+        </div>
+        
+        <div class="open-hint">بانگهێشتێ ڤەکە ↓</div>
     </div>
 
-    <div class="couple-names">Rahman & Soraya</div>
+    <!-- بەشێ وێنەیێ بیک و زاڤایان -->
+    <section class="hero-section">
+        <div class="hero-sub">دگەل خێزانێن خۆ</div>
+        <div class="hero-names">Rahman & Soraya</div>
+        <div class="hero-invite">بانگهێشتا تە دکەن بۆ ئاهەنگا شەهیانا وان</div>
+        <div class="hero-meta">29 December 2026 • New Style Hall</div>
+    </section>
 
-    <div class="details-box">
-        <div class="detail-item">📅 ڕۆژ و ڕێکەفت: سێشەمبی، 2026/12/29</div>
-        <div class="detail-item">⏰ دەمژمێر: 5:00 مەغرەب</div>
-        <div class="detail-item">📍 جهـ: هۆلا نیوستایل - باژێڕێ شێلادزێ</div>
-        <div class="detail-item">🎤 هونەرمەند: عباس عاشق</div>
-    </div>
+    <!-- بەشێ پێزانین و دەمژمێرێ -->
+    <section class="details-section">
+        <div class="card-box">
+            <div>📅 ڕۆژ و ڕێکەفت: <span class="gold-text">سێشەمبی، 2026/12/29</span></div>
+            <div>⏰ دەمژمێر: <span class="gold-text">5:00 مەغرەب</span></div>
+            <div>🎤 ب پشکداریا هونەرمەند: <span class="gold-text">عباس عاشق</span></div>
+        </div>
 
-    <div class="countdown">
-        <div class="time-box">
-            <span class="time-number" id="days">0</span>
-            <span class="time-label">ڕۆژ</span>
+        <div class="countdown">
+            <div class="time-box"><span class="time-num" id="days">0</span><span class="time-lbl">ڕۆژ</span></div>
+            <div class="time-box"><span class="time-num" id="hours">0</span><span class="time-lbl">دەمژمێر</span></div>
+            <div class="time-box"><span class="time-num" id="minutes">0</span><span class="time-lbl">خولەک</span></div>
+            <div class="time-box"><span class="time-num" id="seconds">0</span><span class="time-lbl">چرکە</span></div>
         </div>
-        <div class="time-box">
-            <span class="time-number" id="hours">0</span>
-            <span class="time-label">دەمژمێر</span>
-        </div>
-        <div class="time-box">
-            <span class="time-number" id="minutes">0</span>
-            <span class="time-label">خولەک</span>
-        </div>
-        <div class="time-box">
-            <span class="time-number" id="seconds">0</span>
-            <span class="time-label">چرکە</span>
-        </div>
-    </div>
+    </section>
 
-    <div class="footer-info">
-        <div>📸 وێنەگر: نیوستایل گروپ (New Style Group)</div>
-        <div class="phone-numbers">
+    <!-- بەشێ هۆلا نیوستایل -->
+    <section class="venue-section">
+        <div class="venue-label">جهێ شەهیانێ</div>
+        <div class="venue-title">New Style Hall</div>
+        <div class="venue-city">هۆلا نیوستایل - باژێڕێ شێلادزێ</div>
+        <a href="https://google.com" target="_blank" class="map-btn">جهی ب تەمامی ببینە ↗</a>
+    </section>
+
+    <!-- بەشێ دوماهیێ -->
+    <footer class="footer">
+        <div>📸 وێنەگرتن و مۆنتاژ: <span class="gold-text">نیوستایل گروپ (New Style Group)</span></div>
+        <div style="direction: ltr; margin-top: 5px;">
             <a href="tel:07504581138">07504581138</a> | 
             <a href="tel:07514581138">07514581138</a>
         </div>
-    </div>
-</div>
+    </footer>
 
-<script>
-    const weddingDate = new Date("December 29, 2026 17:00:00").getTime();
-
-    const timer = setInterval(function() {
-        const now = new Date().getTime();
-        const distance = weddingDate - now;
-
-        if (distance < 0) {
-            clearInterval(timer);
-            return;
+    <script>
+        function openInvitation() {
+            document.getElementById('envelope-screen').classList.add('hidden');
         }
 
-        const days = Math.floor(distance / (1000 * 60 * 60 * 24));
-        const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
-        const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
-        const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+        const weddingDate = new Date("December 29, 2026 17:00:00").getTime();
+        setInterval(function() {
+            const now = new Date().getTime();
+            const distance = weddingDate - now;
+            if (distance < 0) return;
 
-        document.getElementById("days").innerText = days;
-        document.getElementById("hours").innerText = hours;
-        document.getElementById("minutes").innerText = minutes;
-        document.getElementById("seconds").innerText = seconds;
-    }, 1000);
-</script>
-
-</body>
-</html>
+            document.getElementById("days").innerText = Math.floor(distance / (1000 * 60 * 60 * 24));
