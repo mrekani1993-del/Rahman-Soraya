@@ -35,7 +35,7 @@ footer{margin-top:25px;color:#666;font-size:.88rem}
 </head>
 <body>
 
-<audio id="weddingSong" loop preload="auto" playsinline></audio>
+<audio id="weddingSong" src="Bik%C3%AA%20bxam%20linn%20%C5%9Fahe%20u%20govnda%20_mergasor%20_haval%20ibrahim%20_oz3n(MP3).mp3" loop preload="auto" playsinline></audio>
 <button id="mBtn" class="music-float" onclick="toggleSong()">🎵 بیکێ بخەملینن - هەڤال ئیبراهیم</button>
 
 <div class="wrap">
@@ -91,22 +91,13 @@ footer{margin-top:25px;color:#666;font-size:.88rem}
 const song = document.getElementById("weddingSong");
 const btn = document.getElementById("mBtn");
 
-fetch("https://github.com")
-  .then(r => r.json())
-  .then(files => {
-    const mp3 = files.find(f => f.name.toLowerCase().endsWith(".mp3"));
-    if (mp3) {
-      song.src = mp3.download_url;
-    }
-  });
-
 function toggleSong() {
   if (song.paused) {
     song.play().then(() => {
       btn.textContent = "⏸ ڕاگرتنا سترانێ";
       btn.classList.add("on");
     }).catch(() => {
-      alert("هیڤیە دەنگێ مۆبایلێ بلند بکە یان ١ خولەکێ چاڤەڕێ بە");
+      alert("هیڤیە دەنگێ مۆبایلێ بلند بکە");
     });
   } else {
     song.pause();
@@ -134,10 +125,10 @@ function sharePage() {
     navigator.share({
       title: 'بانگهێشتناما شەهیانا Rahman & Soraya',
       text: 'بانگهێشتا هەوە دکەین بۆ شەهیانا Rahman & Soraya ل ڕۆژا سێشەمبی ٢٠٢٦/١٢/٢٩ سەعەت ٥:٠٠ مەغرب ل هۆڵا نیوستایل - شێلادزێ',
-      url: "https://github.io"
+      url: "https://mrekani1993-del.github.io/Rahman-Soraya/"
     });
   } else {
-    navigator.clipboard.writeText("https://github.io");
+    navigator.clipboard.writeText("https://mrekani1993-del.github.io/Rahman-Soraya/");
     alert("لینک هاتە کۆپیکرن!");
   }
 }
