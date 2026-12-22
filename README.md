@@ -1,246 +1,154 @@
 <!DOCTYPE html>
 <html lang="ku" dir="rtl">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Rahman & Soraya | بانگەهیشتا شەهیانێ</title>
-    <link rel="preconnect" href="https://googleapis.com">
-    <link rel="preconnect" href="https://gstatic.com" crossorigin>
-    <link href="https://googleapis.com" rel="stylesheet">
-    <style>
-        :root {
-            --gold: #d4af37;
-            --gold-light: #f3e5ab;
-            --dark-bg: #0f1218;
-            --card-bg: #181d27;
-            --text-light: #f8f8f8;
-            --text-muted: #cccccc;
-        }
-        * { box-sizing: border-box; margin: 0; padding: 0; }
-        body {
-            font-family: 'Amiri', serif;
-            background-color: var(--dark-bg);
-            color: var(--text-light);
-            line-height: 1.9;
-            text-align: center;
-        }
-        .en-font {
-            font-family: 'Alex Brush', cursive;
-            color: var(--gold);
-            font-weight: normal;
-            letter-spacing: 1px;
-        }
-        .music-btn {
-            position: fixed;
-            top: 18px;
-            left: 18px;
-            z-index: 1000;
-            background: rgba(24, 29, 39, 0.9);
-            border: 1.5px solid var(--gold);
-            color: var(--gold);
-            padding: 8px 16px;
-            border-radius: 30px;
-            font-family: 'Amiri', serif;
-            font-size: 1rem;
-            cursor: pointer;
-            box-shadow: 0 4px 15px rgba(0,0,0,0.6);
-            display: flex;
-            align-items: center;
-            gap: 6px;
-        }
-        header {
-            min-height: 100vh;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            align-items: center;
-            padding: 25px 20px;
-            background: radial-gradient(circle, #222836 0%, #0f1218 100%);
-            border-bottom: 2px solid var(--gold);
-        }
-        .couple-photo-frame {
-            width: 190px;
-            height: 190px;
-            border-radius: 50%;
-            padding: 6px;
-            background: linear-gradient(135deg, var(--gold), var(--gold-light), var(--gold));
-            box-shadow: 0 0 25px rgba(212, 175, 55, 0.35);
-            margin-bottom: 20px;
-        }
-        .couple-photo-frame img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            border-radius: 50%;
-            border: 3px solid var(--dark-bg);
-        }
-        header h3 { font-size: 1.6rem; color: var(--gold-light); margin-bottom: 5px; }
-        header h1 { font-size: 4.5rem; margin: 5px 0; line-height: 1.2; }
-        header p { font-size: 1.4rem; letter-spacing: 2px; margin-bottom: 25px; color: var(--text-muted); }
-        .btn {
-            display: inline-block;
-            padding: 12px 38px;
-            background: linear-gradient(45deg, #c59b27, #e5c158);
-            color: #111;
-            text-decoration: none;
-            font-weight: bold;
-            border-radius: 30px;
-            font-size: 1.2rem;
-            box-shadow: 0 5px 15px rgba(212, 175, 55, 0.3);
-        }
-        #invitation {
-            max-width: 650px;
-            margin: 40px auto;
-            padding: 40px 25px;
-            background-color: var(--card-bg);
-            border: 1px solid var(--gold);
-            border-radius: 18px;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.6);
-        }
-        .divider { color: var(--gold); font-size: 1.5rem; margin: 18px 0; }
-        .details { font-size: 1.3rem; margin: 12px 0; }
-        .info-grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 15px;
-            margin: 25px 0;
-        }
-        .info-box {
-            background-color: var(--dark-bg);
-            border: 1px solid rgba(212, 175, 55, 0.4);
-            border-radius: 12px;
-            padding: 15px 10px;
-        }
-        .info-box span {
-            display: block;
-            font-size: 1rem;
-            color: var(--text-muted);
-            margin-bottom: 4px;
-        }
-        .info-box strong {
-            font-size: 1.25rem;
-            color: var(--gold);
-        }
-        .countdown {
-            display: flex;
-            justify-content: center;
-            gap: 10px;
-            margin-top: 30px;
-            direction: ltr;
-        }
-        .time-box {
-            background: var(--dark-bg);
-            border: 1px solid var(--gold);
-            padding: 12px 10px;
-            border-radius: 10px;
-            min-width: 68px;
-        }
-        .time-box span {
-            display: block;
-            font-size: 1.6rem;
-            font-weight: bold;
-            color: var(--gold);
-        }
-        .time-box small { font-size: 0.9rem; color: var(--text-muted); }
-        @media (max-width: 480px) {
-            .info-grid { grid-template-columns: 1fr; }
-            header h1 { font-size: 3.6rem; }
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>بانگهێشتناما شەهیانا Rahman & Soraya</title>
+<link href="https://googleapis.com" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Noto Kufi Arabic',sans-serif;background:#fdfbf7;color:#2c2c2c;text-align:center;line-height:1.9;padding-bottom:85px}
+.en{font-family:'Playfair Display',serif}
+.wrap{max-width:540px;margin:0 auto;padding:24px 16px 30px}
+.arch{background:#fff;border:2px solid #b89146;border-radius:240px 240px 20px 20px;padding:60px 20px 40px;box-shadow:0 10px 30px rgba(184,145,70,.12);margin-bottom:22px}
+.badge{display:inline-block;background:#f3ece0;color:#3b4a3f;padding:4px 16px;border-radius:20px;font-size:.9rem;font-weight:700;margin:10px 0}
+h1{font-size:2.9rem;color:#3b4a3f;line-height:1.2;margin:8px 0}
+.amp{color:#b89146;font-style:italic}
+.desc{color:#555;font-size:.98rem;margin:12px auto 20px;max-width:380px}
+.date-box{display:inline-block;border-top:1px solid #b89146;border-bottom:1px solid #b89146;padding:6px 22px;font-size:1.3rem;font-weight:700;color:#3b4a3f;letter-spacing:2px;direction:ltr}
+.card{background:#fff;border-radius:18px;padding:26px 18px;margin-bottom:18px;border:1px solid #ece5d8;box-shadow:0 4px 15px rgba(0,0,0,.03)}
+h2{color:#3b4a3f;font-size:1.3rem;margin-bottom:12px}
+.timer{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;direction:ltr}
+.t-box{background:#fdfbf7;border:1px solid #e5dccb;border-radius:12px;padding:10px 4px}
+.t-box span{display:block;font-size:1.5rem;font-weight:700;color:#3b4a3f}
+.t-box small{font-size:.78rem;color:#b89146;font-weight:700}
+.row{padding:12px 0;border-bottom:1px solid #f2ece1}
+.row:last-child{border-bottom:none;padding-bottom:0}
+.lbl{display:block;font-size:.85rem;color:#b89146;font-weight:700}
+.val{font-size:1.1rem;font-weight:700;color:#3b4a3f}
+.btn{display:inline-block;background:#3b4a3f;color:#fff;text-decoration:none;padding:11px 26px;border-radius:28px;font-size:.95rem;font-weight:700;margin-top:14px;border:none;cursor:pointer;font-family:inherit}
+.call{display:block;max-width:230px;margin:10px auto 0;padding:9px 18px;border-radius:25px;border:1.5px solid #3b4a3f;color:#3b4a3f;text-decoration:none;font-weight:700;direction:ltr}
+footer{margin-top:25px;color:#666;font-size:.88rem}
+.music-float{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);background:#3b4a3f;color:#fff;border:2px solid #b89146;padding:12px 24px;border-radius:40px;font-family:inherit;font-size:.95rem;font-weight:700;box-shadow:0 6px 20px rgba(0,0,0,.3);cursor:pointer;z-index:999;white-space:nowrap}
+.music-float.on{background:#b89146;color:#fff;border-color:#3b4a3f}
+</style>
 </head>
 <body>
 
-    <button class="music-btn" onclick="toggleMusic()" id="musicBtn">🎵 لێدانا مۆزیکێ</button>
-    <audio id="bgMusic" loop>
-        <source src="music.mp3" type="audio/mpeg">
-    </audio>
+<audio id="weddingSong" loop preload="auto" playsinline></audio>
+<button id="mBtn" class="music-float" onclick="toggleSong()">🎵 بیکێ بخەملینن - هەڤال ئیبراهیم</button>
 
-    <header>
-        <div class="couple-photo-frame">
-            <img src="photo.jpg" alt="Rahman & Soraya" onerror="this.src='https://unsplash.com'">
-        </div>
-        <h3>ئاهەنگا شەهیانێ</h3>
-        <h1 class="en-font">Rahman & Soraya</h1>
-        <p>٢٠٢٦ / ١٢ / ٢٩</p>
-        <a href="#invitation" class="btn" onclick="playMusicAuto()">بانگەهیشتێ ڤەکە</a>
-    </header>
+<div class="wrap">
+  <div class="arch">
+    <p style="color:#b89146;font-size:.95rem">ب ناڤێ خودایێ مەزن و دلۆڤان</p>
+    <span class="badge">بانگهێشتناما شەهیانێ</span>
+    <h1 class="en">Rahman <span class="amp">&amp;</span> Soraya</h1>
+    <p class="desc">دگەل خێزانێن خۆ، ب خۆشحالی ڤە بانگهێشتا هەوە دکەین بۆ ئامادەبوون د ئاهەنگا شەهیانا مە دا</p>
+    <div class="date-box en">2026 . 12 . 29</div>
+  </div>
 
-    <section id="invitation">
-        <p style="font-size: 1.3rem;">دگەل خیزانێن خۆ</p>
-        <h2 class="en-font" style="font-size: 3.5rem; margin: 5px 0;">Rahman & Soraya</h2>
-        <p style="font-size: 1.3rem; color: var(--gold); font-weight: bold;">(ڕەحمان و سورەیا)</p>
-        <p class="details">ب خۆشحالی ڤە بانگەهیشتا تە دکەن بۆ بەشداربوون د ئاهەنگا شەهیانا وان دا</p>
-        
-        <div class="divider">✦ ✦</div>
-        
-        <p class="details"><strong>ڕۆژا سێ شەمبی، ٢٠٢٦/١٢/٢٩</strong></p>
-        <p style="color: var(--gold); font-weight: bold; font-size: 1.35rem;">دەمژمێر ٥:٠٠ مەغرب (ئێڤاری)</p>
+  <div class="card">
+    <h2>دەمێ مای بۆ شەهیانێ</h2>
+    <div class="timer">
+      <div class="t-box"><span id="d">06</span><small>ڕۆژ</small></div>
+      <div class="t-box"><span id="h">18</span><small>دەمژمێر</small></div>
+      <div class="t-box"><span id="m">00</span><small>خولەک</small></div>
+      <div class="t-box"><span id="s">00</span><small>چرکە</small></div>
+    </div>
+  </div>
 
-        <div class="info-grid">
-            <div class="info-box">
-                <span>🏛️ هۆلا ئاهەنگێ</span>
-                <strong>هۆلا نیوستایل</strong>
-            </div>
-            <div class="info-box">
-                <span>📍 باژێڕ</span>
-                <strong>شێلادزێ</strong>
-            </div>
-            <div class="info-box">
-                <span>🎤 ب سترانێن هونەرمەند</span>
-                <strong>عباس عاشق</strong>
-            </div>
-            <div class="info-box">
-                <span>📸 وێنەگرتن و ڤیدیۆ</span>
-                <strong>نیوستایل گروپ</strong>
-            </div>
-        </div>
+  <div class="card">
+    <h2>زانیاریێن ئاهەنگێ</h2>
+    <div class="row"><span class="lbl">ڕۆژ و ڕێکەفت</span><span class="val">سێشەمبی • ٢٠٢٦/١٢/٢٩</span></div>
+    <div class="row"><span class="lbl">دەمژمێر</span><span class="val">سەعەت 5:00 مەغرب</span></div>
+    <div class="row"><span class="lbl">هونەرمەندێ شەهیانێ</span><span class="val">عەباس عاشق (Abbas Ashiq)</span></div>
+  </div>
 
-        <div class="countdown" id="countdown">
-            <div class="time-box"><span id="days">00</span><small>ڕۆژ</small></div>
-            <div class="time-box"><span id="hours">00</span><small>دەمژمێر</small></div>
-            <div class="time-box"><span id="minutes">00</span><small>خولەک</small></div>
-            <div class="time-box"><span id="seconds">00</span><small>چرکە</small></div>
-        </div>
-    </section>
+  <div class="card">
+    <h2>جهێ ئاهەنگێ</h2>
+    <p class="val" style="font-size:1.25rem">هۆڵا نیوستایل (New Style Hall)</p>
+    <p style="color:#666">باژێرێ شێلادزێ</p>
+    <a href="https://google.com" target="_blank" class="btn">دیتنا جهی ل سەر نەخشەی 📍</a>
+  </div>
 
-    <script>
-        const targetDate = new Date("December 29, 2026 17:00:00").getTime();
-        setInterval(() => {
-            const now = new Date().getTime();
-            const diff = targetDate - now;
-            if (diff > 0) {
-                document.getElementById("days").innerText = Math.floor(diff / (1000 * 60 * 60 * 24));
-                document.getElementById("hours").innerText = Math.floor((diff / (1000 * 60 * 60)) % 24);
-                document.getElementById("minutes").innerText = Math.floor((diff / 1000 / 60) % 60);
-                document.getElementById("seconds").innerText = Math.floor((diff / 1000) % 60);
-            }
-        }, 1000);
+  <div class="card">
+    <h2>وێنەگرتنا شەهیانێ</h2>
+    <p class="val">نیوستایل گروپ (New Style Group)</p>
+    <p style="color:#666;font-size:.9rem">ژمارێن تەلەفۆنێن وێنەگریێ:</p>
+    <a href="tel:07504581138" class="call">📞 0750 458 11 38</a>
+    <a href="tel:07514581138" class="call">📞 0751 458 11 38</a>
+  </div>
 
-        const music = document.getElementById("bgMusic");
-        const musicBtn = document.getElementById("musicBtn");
-        let isPlaying = false;
+  <button class="btn" onclick="sharePage()" style="width:100%;max-width:280px">شەیرکرنا بانگهێشتنامێ ↗</button>
 
-        function toggleMusic() {
-            if (isPlaying) {
-                music.pause();
-                musicBtn.innerHTML = "🎵 لێدانا مۆزیکێ";
-                isPlaying = false;
-            } else {
-                music.play();
-                musicBtn.innerHTML = "⏸️ ڕاگرتنا مۆزیکێ";
-                isPlaying = true;
-            }
-        }
+  <footer>
+    <p class="en" style="font-size:1.25rem;color:#3b4a3f;font-weight:700">Rahman &amp; Soraya</p>
+    <p>٢٠٢٦/١٢/٢٩ • هۆڵا نیوستایل - شێلادزێ</p>
+  </footer>
+</div>
 
-        function playMusicAuto() {
-            if (!isPlaying) {
-                music.play().then(() => {
-                    musicBtn.innerHTML = "⏸️ ڕاگرتنا مۆزیکێ";
-                    isPlaying = true;
-                }).catch(() => {});
-            }
-        }
-    </script>
+<script>
+const song = document.getElementById("weddingSong");
+const btn = document.getElementById("mBtn");
+let songReady = false;
 
+fetch("https://github.com")
+  .then(r => r.json())
+  .then(files => {
+    const audioFile = files.find(f => /\.(mp3|m4a|ogg|wav)$/i.test(f.name));
+    if (audioFile) {
+      song.src = encodeURI(audioFile.name);
+      songReady = true;
+    }
+  })
+  .catch(() => {
+    song.src = "song.mp3";
+  });
+
+function toggleSong() {
+  if (!song.src && !songReady) {
+    song.src = "song.mp3";
+  }
+  if (song.paused) {
+    song.play().then(() => {
+      btn.textContent = "⏸ ڕاگرتنا سترانێ";
+      btn.classList.add("on");
+    }).catch(e => {
+      alert("هیڤیە ١ خولەکێ چاڤەڕێ بە یان دەنگێ مۆبایلێ بلند بکە");
+    });
+  } else {
+    song.pause();
+    btn.textContent = "🎵 بیکێ بخەملینن - هەڤال ئیبراهیم";
+    btn.classList.remove("on");
+  }
+}
+
+(function() {
+  var target = new Date(2026, 11, 29, 17, 0, 0).getTime();
+  function updateTimer() {
+    var diff = target - new Date().getTime();
+    if (diff <= 0) return;
+    document.getElementById("d").textContent = Math.floor(diff / 86400000);
+    document.getElementById("h").textContent = Math.floor((diff % 86400000) / 3600000);
+    document.getElementById("m").textContent = Math.floor((diff % 3600000) / 60000);
+    document.getElementById("s").textContent = Math.floor((diff % 60000) / 1000);
+  }
+  updateTimer();
+  setInterval(updateTimer, 1000);
+})();
+
+function sharePage() {
+  if (navigator.share) {
+    navigator.share({
+      title: 'بانگهێشتناما شەهیانا Rahman & Soraya',
+      text: 'بانگهێشتا هەوە دکەین بۆ شەهیانا Rahman & Soraya ل ڕۆژا سێشەمبی ٢٠٢٦/١٢/٢٩ سەعەت ٥:٠٠ مەغرب ل هۆڵا نیوستایل - شێلادزێ',
+      url: "https://mrekani1993-del.github.io/Rahman-Soraya/"
+    });
+  } else {
+    navigator.clipboard.writeText("https://mrekani1993-del.github.io/Rahman-Soraya/");
+    alert("لینک هاتە کۆپیکرن!");
+  }
+}
+</script>
 </body>
 </html>
