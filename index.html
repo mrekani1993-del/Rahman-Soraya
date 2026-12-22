@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="ku" dir="rtl">
 <head>
@@ -12,6 +11,7 @@
             --dark-bg: #11141a;
             --card-bg: #1a1f29;
             --text-light: #f5f5f5;
+            --text-muted: #cccccc;
         }
         * { box-sizing: border-box; margin: 0; padding: 0; }
         body {
@@ -36,8 +36,8 @@
             background: radial-gradient(circle, #232936 0%, #11141a 100%);
             border-bottom: 2px solid var(--gold);
         }
-        header h3 { font-size: 1.4rem; color: #ccc; margin-bottom: 10px; }
-        header h1 { font-size: 4rem; margin: 10px 0; }
+        header h3 { font-size: 1.5rem; color: var(--text-muted); margin-bottom: 10px; }
+        header h1 { font-size: 4.2rem; margin: 10px 0; }
         header p { font-size: 1.3rem; letter-spacing: 2px; margin-bottom: 30px; }
         .btn {
             display: inline-block;
@@ -53,28 +53,51 @@
         .btn:hover { background-color: #b59226; }
         #invitation {
             max-width: 650px;
-            margin: 50px auto;
+            margin: 40px auto;
             padding: 40px 25px;
             background-color: var(--card-bg);
             border: 1px solid var(--gold);
             border-radius: 15px;
             box-shadow: 0 10px 30px rgba(0,0,0,0.5);
         }
-        .divider { color: var(--gold); font-size: 1.5rem; margin: 15px 0; }
-        .details { font-size: 1.2rem; margin: 15px 0; }
+        .divider { color: var(--gold); font-size: 1.5rem; margin: 18px 0; }
+        .details { font-size: 1.2rem; margin: 12px 0; }
+        .info-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin: 25px 0;
+            text-align: center;
+        }
+        .info-box {
+            background-color: var(--dark-bg);
+            border: 1px solid rgba(212, 175, 55, 0.4);
+            border-radius: 10px;
+            padding: 15px 10px;
+        }
+        .info-box span {
+            display: block;
+            font-size: 0.95rem;
+            color: var(--text-muted);
+            margin-bottom: 5px;
+        }
+        .info-box strong {
+            font-size: 1.15rem;
+            color: var(--gold);
+        }
         .countdown {
             display: flex;
             justify-content: center;
-            gap: 12px;
+            gap: 10px;
             margin-top: 30px;
             direction: ltr;
         }
         .time-box {
             background: var(--dark-bg);
             border: 1px solid var(--gold);
-            padding: 12px 15px;
+            padding: 12px 10px;
             border-radius: 10px;
-            min-width: 70px;
+            min-width: 68px;
         }
         .time-box span {
             display: block;
@@ -82,7 +105,11 @@
             font-weight: bold;
             color: var(--gold);
         }
-        .time-box small { font-size: 0.9rem; color: #ccc; }
+        .time-box small { font-size: 0.85rem; color: var(--text-muted); }
+        @media (max-width: 480px) {
+            .info-grid { grid-template-columns: 1fr; }
+            header h1 { font-size: 3.4rem; }
+        }
     </style>
 </head>
 <body>
@@ -90,41 +117,33 @@
     <header>
         <h3>ئاهەنگا شەهیانێ</h3>
         <h1 class="en-font">Rahman & Soraya</h1>
-        <p>٢٩ / ١٢ / ٢٠٢٦</p>
+        <p>٢٠٢٦ / ١٢ / ٢٩</p>
         <a href="#invitation" class="btn">بانگەهیشتێ ڤەکە</a>
     </header>
 
     <section id="invitation">
         <p style="font-size: 1.2rem;">دگەل خیزانێن خۆ</p>
-        <h2 class="en-font" style="font-size: 3rem; margin: 10px 0;">Rahman & Soraya</h2>
+        <h2 class="en-font" style="font-size: 3.2rem; margin: 10px 0;">Rahman & Soraya</h2>
         <p class="details">ب خۆشحالی ڤە بانگەهیشتا تە دکەن بۆ بەشداربوون د ئاهەنگا شەهیانا وان دا</p>
         
         <div class="divider">✦ ✦</div>
         
-        <p class="details"><strong>ڕۆژا سێشەمبی، ٢٩ی کانوونا ئێکێ ٢٠٢٦</strong></p>
-        <p style="color: var(--gold); font-weight: bold; font-size: 1.2rem;">دەمژمێر ٥:٠٠ ئێڤاری</p>
+        <p class="details"><strong>ڕۆژا سێ شەمبی، ٢٠٢٦/١٢/٢٩</strong></p>
+        <p style="color: var(--gold); font-weight: bold; font-size: 1.25rem;">دەمژمێر ٥:٠٠ مەغرب (ئێڤاری)</p>
 
-        <div class="countdown" id="countdown">
-            <div class="time-box"><span id="days">00</span><small>ڕۆژ</small></div>
-            <div class="time-box"><span id="hours">00</span><small>دەمژمێر</small></div>
-            <div class="time-box"><span id="minutes">00</span><small>خولەک</small></div>
-            <div class="time-box"><span id="seconds">00</span><small>چرکە</small></div>
-        </div>
-    </section>
-
-    <script>
-        const targetDate = new Date("December 29, 2026 17:00:00").getTime();
-        setInterval(() => {
-            const now = new Date().getTime();
-            const diff = targetDate - now;
-            if (diff > 0) {
-                document.getElementById("days").innerText = Math.floor(diff / (1000 * 60 * 60 * 24));
-                document.getElementById("hours").innerText = Math.floor((diff / (1000 * 60 * 60)) % 24);
-                document.getElementById("minutes").innerText = Math.floor((diff / 1000 / 60) % 60);
-                document.getElementById("seconds").innerText = Math.floor((diff / 1000) % 60);
-            }
-        }, 1000);
-    </script>
-
-</body>
-</html>
+        <div class="info-grid">
+            <div class="info-box">
+                <span>🏛️ هۆلا ئاهەنگێ</span>
+                <strong>هۆلا نیوستایل</strong>
+            </div>
+            <div class="info-box">
+                <span>📍 باژێڕ</span>
+                <strong>شێلادزێ</strong>
+            </div>
+            <div class="info-box">
+                <span>🎤 ب سترانێن هونەرمەند</span>
+                <strong>عباس عاشق</strong>
+            </div>
+            <div class="info-box">
+                <span>📸 وێنەگرتن و ڤیدیۆ</span>
+                <strong>نی
