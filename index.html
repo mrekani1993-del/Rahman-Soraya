@@ -1,123 +1,180 @@
-
 <!DOCTYPE html>
 <html lang="ku" dir="rtl">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>بانگهێشتناما شەهیانا Rahman & Soraya </title>
-  <style>
-    @import url('https://googleapis.com');
-    body {
-      margin: 0;
-      padding: 0;
-      font-family: 'Noto Kufi Arabic', sans-serif;
-      background: linear-gradient(135deg, #fdfbfb 0%, #ebedee 100%);
-      color: #333;
-      text-align: center;
-    }
-    .container {
-      max-width: 600px;
-      margin: 30px auto;
-      background: #ffffff;
-      border-radius: 20px;
-      box-shadow: 0 10px 30px rgba(0,0,0,0.1);
-      padding: 40px 25px;
-      border: 2px solid #d4af37;
-    }
-    .bismillah {
-      color: #d4af37;
-      font-size: 1.2rem;
-      margin-bottom: 10px;
-    }
-    h1 {
-      font-size: 2.2rem;
-      color: #b8860b;
-      margin: 15px 0;
-    }
-    .subtitle {
-      font-size: 1.1rem;
-      color: #555;
-      line-height: 1.8;
-      margin-bottom: 25px;
-    }
-    .details {
-      background: #faf6eb;
-      border-radius: 15px;
-      padding: 20px;
-      margin: 20px 0;
-      border: 1px dashed #d4af37;
-    }
-    .details p {
-      margin: 10px 0;
-      font-size: 1.05rem;
-    }
-    .countdown {
-      display: flex;
-      justify-content: center;
-      gap: 15px;
-      margin: 25px 0;
-    }
-    .time-box {
-      background: #d4af37;
-      color: #fff;
-      padding: 15px 10px;
-      border-radius: 12px;
-      min-width: 65px;
-    }
-    .time-box span {
-      display: block;
-      font-size: 1.5rem;
-      font-weight: bold;
-    }
-    .time-box small {
-      font-size: 0.85rem;
-    }
-    .footer {
-      margin-top: 25px;
-      font-size: 0.95rem;
-      color: #666;
-      border-top: 1px solid #eee;
-      padding-top: 15px;
-    }
-  </style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>بانگهێشتناما شەهیانا Rahman & Soraya</title>
+    <style>
+        @import url('https://googleapis.com');
+        
+        body {
+            margin: 0;
+            padding: 15px;
+            font-family: 'Noto Kufi Arabic', sans-serif;
+            background: linear-gradient(135deg, #fdfbf7 0%, #f4ebd9 100%);
+            color: #333;
+            text-align: center;
+        }
+        .container {
+            max-width: 500px;
+            margin: 15px auto;
+            background: #ffffff;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            border: 2px solid #d4af37;
+            padding: 30px 20px;
+        }
+        .bismillah {
+            color: #c59b27;
+            font-size: 16px;
+            font-weight: 600;
+            margin-bottom: 15px;
+        }
+        .intro-text {
+            font-size: 15px;
+            color: #555;
+            line-height: 1.8;
+            margin-bottom: 20px;
+        }
+        .couple-names {
+            font-size: 32px;
+            font-weight: 700;
+            color: #b8860b;
+            margin: 20px 0;
+            direction: ltr;
+            font-family: Georgia, serif;
+            letter-spacing: 1px;
+        }
+        .details-box {
+            background: #fcf9f2;
+            border: 1.5px dashed #d4af37;
+            border-radius: 15px;
+            padding: 20px 15px;
+            margin: 20px 0;
+            line-height: 2.2;
+            font-size: 15px;
+        }
+        .detail-item {
+            margin: 8px 0;
+            color: #2c2c2c;
+            font-weight: 600;
+        }
+        .countdown {
+            display: flex;
+            justify-content: space-between;
+            gap: 8px;
+            margin: 25px 0;
+            direction: ltr;
+        }
+        .time-box {
+            flex: 1;
+            background: #d4af37;
+            color: white;
+            padding: 12px 5px;
+            border-radius: 12px;
+            box-shadow: 0 4px 10px rgba(212, 175, 55, 0.3);
+        }
+        .time-number {
+            font-size: 22px;
+            font-weight: 700;
+            display: block;
+        }
+        .time-label {
+            font-size: 12px;
+            margin-top: 4px;
+            display: block;
+        }
+        .footer-info {
+            margin-top: 25px;
+            padding-top: 15px;
+            border-top: 1px solid #eee;
+            font-size: 14px;
+            color: #444;
+            line-height: 1.9;
+        }
+        .phone-numbers {
+            margin-top: 8px;
+            direction: ltr;
+            font-weight: 700;
+            color: #b8860b;
+            font-size: 15px;
+        }
+        .phone-numbers a {
+            color: #b8860b;
+            text-decoration: none;
+            margin: 0 6px;
+        }
+    </style>
 </head>
 <body>
-  <div class="container">
-    <div class="bismillah">ب ناڤێ خودایێ مەزن و دلوڤان</div>
-    <p class="subtitle">ب خۆشی و شادی ڤە، ئەم بانگهێشتا هەوە یێن هێژا دکەین بۆ ئامادەبوونێ د ئاهەنگا شەهیانا</p>
-    <h1> Rahman & Soraya</h1>
 
-    <div class="details">
-      <p><strong>📅 ڕۆژ و ڕێکەفت:</strong> سێشەمب، ٢٩ / ١٢ / ٢٠٢٦</p>
-      <p><strong>⏰ دەمژمێر:</strong> ٥:٠٠ ئێڤاری</p>
-      <p><strong>📍 جهـ:</strong> هۆڵا نیو ستایل (New Style Hall) - شێلادزێ</p>
-      <p><strong>🎤 ب پشکداریا هونەرمەند:</strong> عەباس عاشق</p>
+<div class="container">
+    <div class="bismillah">ب ناڤێ خودایێ مەزن و دلوڤان</div>
+    
+    <div class="intro-text">
+        ب خۆشی و شادی ڤە، ئەم بانگهێشتا هەوە یێن هێژا دکەین بۆ ئامادەبوونێ د ئاهەنگا شەهیانا
+    </div>
+
+    <div class="couple-names">Rahman & Soraya</div>
+
+    <div class="details-box">
+        <div class="detail-item">📅 ڕۆژ و ڕێکەفت: سێشەمبی، 2026/12/29</div>
+        <div class="detail-item">⏰ دەمژمێر: 5:00 مەغرەب</div>
+        <div class="detail-item">📍 جهـ: هۆلا نیوستایل - باژێڕێ شێلادزێ</div>
+        <div class="detail-item">🎤 هونەرمەند: عباس عاشق</div>
     </div>
 
     <div class="countdown">
-      <div class="time-box"><span id="days">00</span><small>ڕۆژ</small></div>
-      <div class="time-box"><span id="hours">00</span><small>دەمژمێر</small></div>
-      <div class="time-box"><span id="minutes">00</span><small>خولەک</small></div>
-      <div class="time-box"><span id="seconds">00</span><small>چرکە</small></div>
+        <div class="time-box">
+            <span class="time-number" id="days">0</span>
+            <span class="time-label">ڕۆژ</span>
+        </div>
+        <div class="time-box">
+            <span class="time-number" id="hours">0</span>
+            <span class="time-label">دەمژمێر</span>
+        </div>
+        <div class="time-box">
+            <span class="time-number" id="minutes">0</span>
+            <span class="time-label">خولەک</span>
+        </div>
+        <div class="time-box">
+            <span class="time-number" id="seconds">0</span>
+            <span class="time-label">چرکە</span>
+        </div>
     </div>
 
-    <div class="footer">
-      <p>📸 وێنەگرتن و مۆنتاژ: <strong>ستافێ نیو ستایل (New Style Group)</strong></p>
-      <p>📞 پەیوەندی: 07504581138 - 07514581138</p>
+    <div class="footer-info">
+        <div>📸 وێنەگر: نیوستایل گروپ (New Style Group)</div>
+        <div class="phone-numbers">
+            <a href="tel:07504581138">07504581138</a> | 
+            <a href="tel:07514581138">07514581138</a>
+        </div>
     </div>
-  </div>
+</div>
 
-  <script>
+<script>
     const weddingDate = new Date("December 29, 2026 17:00:00").getTime();
-    setInterval(function() {
-      const now = new Date().getTime();
-      const distance = weddingDate - now;
-      if (distance < 0) return;
-      document.getElementById("days").innerText = Math.floor(distance / (1000 * 60 * 60 * 24));
-      document.getElementById("hours").innerText = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
-      document.getElementById("minutes").innerText = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
-      document.getElementById("seconds").innerText = Math.floor((distance % (1000 * 60)) / 1000);
+
+    const timer = setInterval(function() {
+        const now = new Date().getTime();
+        const distance = weddingDate - now;
+
+        if (distance < 0) {
+            clearInterval(timer);
+            return;
+        }
+
+        const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+        const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+        const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+        const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+        document.getElementById("days").innerText = days;
+        document.getElementById("hours").innerText = hours;
+        document.getElementById("minutes").innerText = minutes;
+        document.getElementById("seconds").innerText = seconds;
     }, 1000);
-  </script>
+</script>
+
 </body>
 </html>
