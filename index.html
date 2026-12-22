@@ -4,24 +4,130 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Rahman & Soraya</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 20px;
+      font-family: Tahoma, Arial, sans-serif;
+      background: linear-gradient(135deg, #fdfbfb 0%, #ebedee 100%);
+      color: #333;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      text-align: center;
+    }
+    .card {
+      background: #ffffff;
+      border: 2px solid #d4af37;
+      border-radius: 20px;
+      padding: 35px 25px;
+      max-width: 420px;
+      width: 100%;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    }
+    h1 {
+      color: #b8860b;
+      font-size: 32px;
+      margin-bottom: 15px;
+      font-family: Georgia, serif;
+    }
+    p {
+      font-size: 16px;
+      line-height: 1.8;
+      margin: 10px 0;
+      color: #444;
+    }
+    .highlight {
+      font-weight: bold;
+      color: #222;
+    }
+    #musicBtn {
+      background: #d4af37;
+      color: white;
+      border: none;
+      padding: 12px 24px;
+      font-size: 16px;
+      border-radius: 30px;
+      cursor: pointer;
+      margin-bottom: 20px;
+      box-shadow: 0 4px 10px rgba(212, 175, 55, 0.4);
+    }
+    #musicBtn:active {
+      transform: scale(0.96);
+    }
+    .phone-btn {
+      display: inline-block;
+      margin-top: 15px;
+      padding: 10px 20px;
+      background: #2e7d32;
+      color: white;
+      text-decoration: none;
+      border-radius: 10px;
+      font-weight: bold;
+    }
+    #timer {
+      margin-top: 20px;
+      padding: 12px;
+      background: #fff8e1;
+      border: 1px dashed #d4af37;
+      border-radius: 12px;
+      font-weight: bold;
+      color: #8d6e63;
+      font-size: 15px;
+    }
+  </style>
 </head>
 <body>
-  <audio id="bgMusic" src="song.mp3" loop></audio>
-  <button id="musicBtn">🎵 لێدانا سترانێ</button>
-  <h1>Rahman & Soraya</h1>
-  <p>سێشەمبی • 2026/12/29 • سەعەت 5:00 مەغرب</p>
-  <p>هونەرمەند: عەباس عاشق</p>
-  <p>جهـ: هۆڵا نیوستایل - باژێرێ شێلادزێ</p>
-  <p>وێنەگر: نیوستایل گروپ • <a href="tel:07504581138">07504581138</a> • <a href="tel:07514581138">07514581138</a></p>
-  <div id="timer"></div>
+
+  <div class="card">
+    <audio id="bgMusic" src="song.mp3" loop></audio>
+    <button id="musicBtn" onclick="toggleMusic()">🎵 لێدانا سترانێ</button>
+
+    <h1>Rahman & Soraya</h1>
+    <p>ب خێرهاتنا هەوە دکەین بۆ ئاهەنگا مە یا هەڤژینیێ</p>
+    <p class="highlight">📅 سێشەمبی • 2026/12/29 • سەعەت 5:00 مەغرب</p>
+    <p>🎤 هونەرمەند: عەباس عاشق</p>
+    <p>📍 جهـ: هۆلا نیوستایل - باژێرێ شێلادزێ</p>
+
+    <a class="phone-btn" href="tel:07514581138">📞 پەیوەندی: 07514581138</a>
+
+    <div id="timer"></div>
+  </div>
+
   <script>
-    const m = document.getElementById('bgMusic');
-    document.getElementById('musicBtn').onclick = () => m.paused ? m.play() : m.pause();
-    const target = new Date('2026-12-29T17:00:00').getTime();
-    setInterval(() => {
-      const d = target - Date.now();
-      document.getElementById('timer').innerText = Math.max(0, Math.floor(d / 86400000)) + ' ڕۆژ مایە';
+    const music = document.getElementById("bgMusic");
+    const btn = document.getElementById("musicBtn");
+
+    function toggleMusic() {
+      if (music.paused) {
+        music.play();
+        btn.innerText = "⏸ ڕاوەستاندنا سترانێ";
+      } else {
+        music.pause();
+        btn.innerText = "🎵 لێدانا سترانێ";
+      }
+    }
+
+    const weddingDate = new Date("2026-12-29T17:00:00").getTime();
+    setInterval(function() {
+      const now = new Date().getTime();
+      const distance = weddingDate - now;
+
+      if (distance < 0) {
+        document.getElementById("timer").innerHTML = "🎉 پیرۆز بیت! ئاهەنگ دەستپێکر";
+        return;
+      }
+
+      const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+      const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+      const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+      document.getElementById("timer").innerHTML = 
+        `ماوە بۆ ئاهەنگێ:<br>${days} ڕۆژ و ${hours} سەعەت و ${minutes} خولەک و ${seconds} چرکە`;
     }, 1000);
   </script>
+
 </body>
 </html>
