@@ -3,131 +3,425 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Rahman & Soraya</title>
+  <title>Rahman & Soraya - کارتا داوەتێ</title>
   <style>
-    body {
+    * {
+      box-sizing: border-box;
       margin: 0;
-      padding: 20px;
+      padding: 0;
+    }
+
+    body {
       font-family: Tahoma, Arial, sans-serif;
-      background: linear-gradient(135deg, #fdfbfb 0%, #ebedee 100%);
+      background: radial-gradient(circle at center, #2c2520 0%, #120f0d 100%);
       color: #333;
+      min-height: 100vh;
       display: flex;
       justify-content: center;
       align-items: center;
-      min-height: 100vh;
-      text-align: center;
+      padding: 16px;
+      overflow-x: hidden;
     }
-    .card {
-      background: #ffffff;
-      border: 2px solid #d4af37;
-      border-radius: 20px;
-      padding: 35px 25px;
-      max-width: 420px;
-      width: 100%;
-      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+
+    /* ================= زەرفێ نامەیێ (ریسالە) ================= */
+    #envelope-stage {
+      position: fixed;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      z-index: 1000;
+      background: radial-gradient(circle at center, #2c2520 0%, #120f0d 100%);
+      transition: opacity 0.8s ease, visibility 0.8s ease;
+      padding: 20px;
     }
-    h1 {
-      color: #b8860b;
-      font-size: 32px;
-      margin-bottom: 15px;
-      font-family: Georgia, serif;
+
+    #envelope-stage.fade-out {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
     }
-    p {
+
+    .stage-hint {
+      color: #f3d06b;
       font-size: 16px;
-      line-height: 1.8;
-      margin: 10px 0;
-      color: #444;
+      margin-bottom: 24px;
+      letter-spacing: 0.5px;
+      animation: pulseText 2s infinite;
     }
-    .highlight {
-      font-weight: bold;
-      color: #222;
+
+    @keyframes pulseText {
+      0%, 100% { opacity: 0.7; transform: translateY(0); }
+      50% { opacity: 1; transform: translateY(-4px); }
     }
-    #musicBtn {
-      background: #d4af37;
-      color: white;
-      border: none;
-      padding: 12px 24px;
-      font-size: 16px;
-      border-radius: 30px;
+
+    .envelope-wrapper {
+      position: relative;
+      width: 320px;
+      height: 210px;
       cursor: pointer;
-      margin-bottom: 20px;
-      box-shadow: 0 4px 10px rgba(212, 175, 55, 0.4);
+      perspective: 1000px;
     }
-    #musicBtn:active {
-      transform: scale(0.96);
+
+    /* پاشخانێ زەرفی */
+    .envelope-back {
+      position: absolute;
+      inset: 0;
+      background: #1e1a17;
+      border: 2px solid #d4af37;
+      border-radius: 14px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.7), 0 0 25px rgba(212, 175, 55, 0.2);
     }
-    .phone-btn {
-      display: inline-block;
-      margin-top: 15px;
-      padding: 10px 20px;
-      background: #2e7d32;
-      color: white;
-      text-decoration: none;
+
+    /* نامەیا د ناڤ زەرفی دا */
+    .letter-preview {
+      position: absolute;
+      left: 14px;
+      right: 14px;
+      bottom: 10px;
+      height: 185px;
+      background: linear-gradient(180deg, #fffdf8 0%, #f7ebd2 100%);
       border-radius: 10px;
-      font-weight: bold;
+      border: 1px solid #d4af37;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 15px;
+      z-index: 2;
+      transition: transform 0.9s cubic-bezier(0.34, 1.56, 0.64, 1) 0.4s;
     }
-    #timer {
-      margin-top: 20px;
-      padding: 12px;
-      background: #fff8e1;
-      border: 1px dashed #d4af37;
-      border-radius: 12px;
+
+    .letter-preview h2 {
+      font-family: Georgia, serif;
+      color: #b8860b;
+      font-size: 22px;
+      margin-bottom: 6px;
+    }
+
+    .letter-preview p {
+      font-size: 13px;
+      color: #5c4b3b;
+    }
+
+    /* پێشیا زەرفی (گیرفان) */
+    .envelope-front {
+      position: absolute;
+      inset: 0;
+      z-index: 3;
+      pointer-events: none;
+    }
+
+    .envelope-front::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, #2b241f 0%, #1a1613 100%);
+      clip-path: polygon(0 0, 50% 55%, 100% 0, 100% 100%, 0 100%);
+      border-radius: 0 0 14px 14px;
+    }
+
+    .envelope-front::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border: 2px solid #d4af37;
+      border-radius: 14px;
+    }
+
+    /* سەرێ زەرفی یێ ڤەدبیت */
+    .envelope-flap {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 118px;
+      background: linear-gradient(180deg, #382f28 0%, #241e19 100%);
+      clip-path: polygon(0 0, 100% 0, 50% 100%);
+      transform-origin: top;
+      transition: transform 0.7s ease;
+      z-index: 4;
+      border-top: 2px solid #d4af37;
+    }
+
+    /* مۆرا زێڕین ل سەر زەرفی */
+    .wax-seal {
+      position: absolute;
+      top: 86px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 64px;
+      height: 64px;
+      background: radial-gradient(circle at 30% 30%, #ffe28a, #d4af37 60%, #8f6b10 100%);
+      border-radius: 50%;
+      z-index: 5;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.6), inset 0 0 8px rgba(255, 255, 255, 0.6);
+      border: 2px solid #fff3c4;
+      transition: transform 0.4s ease, opacity 0.4s ease;
+    }
+
+    .wax-seal span {
+      font-family: Georgia, serif;
       font-weight: bold;
-      color: #8d6e63;
-      font-size: 15px;
+      font-size: 16px;
+      color: #2c1e05;
+    }
+
+    /* حالەتێ ڤەکرنا زەرفی */
+    .envelope-wrapper.opened .envelope-flap {
+      transform: rotateX(180deg);
+      z-index: 1;
+    }
+
+    .envelope-wrapper.opened .wax-seal {
+      transform: translateX(-50%) scale(0);
+      opacity: 0;
+    }
+
+    .envelope-wrapper.opened .letter-preview {
+      transform: translateY(-95px);
+    }
+
+    /* ================= کارتا مۆدێرن یا سەرەکی ================= */
+    .card {
+      background: rgba(255, 253, 249, 0.97);
+      border: 2px solid #d4af37;
+      border-radius: 28px;
+      padding: 28px 20px;
+      max-width: 430px;
+      width: 100%;
+      text-align: center;
+      position: relative;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.55), 0 0 30px rgba(212, 175, 55, 0.25);
+      opacity: 0;
+      transform: scale(0.92) translateY(20px);
+      transition: opacity 0.9s ease, transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .card.visible {
+      opacity: 1;
+      transform: scale(1) translateY(0);
+    }
+
+    .card::before {
+      content: "";
+      position: absolute;
+      inset: 8px;
+      border: 1px solid rgba(212, 175, 55, 0.45);
+      border-radius: 22px;
+      pointer-events: none;
+    }
+
+    .top-bar {
+      display: flex;
+      justify-content: center;
+      margin-bottom: 14px;
+    }
+
+    #musicBtn {
+      background: linear-gradient(135deg, #d4af37, #aa7c11);
+      color: #fff;
+      border: none;
+      padding: 9px 20px;
+      font-size: 13px;
+      font-weight: bold;
+      border-radius: 50px;
+      cursor: pointer;
+      box-shadow: 0 4px 14px rgba(212, 175, 55, 0.4);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .bismillah {
+      color: #8c6d46;
+      font-size: 13px;
+      margin-bottom: 6px;
+    }
+
+    .couple-title {
+      font-family: Georgia, serif;
+      font-size: 34px;
+      color: #b8860b;
+      margin: 6px 0;
+      letter-spacing: 0.5px;
+    }
+
+    .rings-divider {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      margin: 10px 0 14px;
+    }
+
+    .rings-divider span.line {
+      height: 1px;
+      width: 70px;
+      background: linear-gradient(to right, transparent, #d4af37, transparent);
+    }
+
+    .welcome-text {
+      font-size: 14.5px;
+      color: #555;
+      line-height: 1.8;
+      margin-bottom: 16px;
+      padding: 0 6px;
+    }
+
+    /* کارتێن پێزانینان ب شێوەیێ مۆدێرن */
+    .details-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .detail-item {
+      background: #fcf8ee;
+      border: 1px solid #edd99e;
+      border-radius: 16px;
+      padding: 12px 8px;
+    }
+
+    .detail-item.full {
+      grid-column: span 2;
+    }
+
+    .detail-label {
+      font-size: 12px;
+      color: #8c6d46;
+      margin-bottom: 4px;
+    }
+
+    .detail-value {
+      font-size: 14.5px;
+      font-weight: bold;
+      color: #1f1a17;
+    }
+
+    /* بەشێ وێنەگریێ */
+    .studio-box {
+      background: linear-gradient(135deg, #fdfaf2 0%, #f7eed6 100%);
+      border: 1px solid #e3c878;
+      border-radius: 18px;
+      padding: 14px 12px;
+      margin: 12px 0;
+    }
+
+    .studio-header {
+      font-size: 14px;
+      color: #6e4e06;
+      margin-bottom: 10px;
+    }
+
+    .phone-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .phone-btn {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 5px;
+      background: #236b2c;
+      color: #fff;
+      text-decoration: none;
+      padding: 10px 8px;
+      border-radius: 12px;
+      font-size: 13.5px;
+      font-weight: bold;
+      box-shadow: 0 4px 10px rgba(35, 107, 44, 0.25);
+    }
+
+    .map-btn {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 8px;
+      width: 100%;
+      padding: 12px;
+      background: #fff;
+      color: #7c5800;
+      border: 1.5px solid #d4af37;
+      border-radius: 14px;
+      text-decoration: none;
+      font-weight: bold;
+      font-size: 14px;
+      margin-top: 10px;
+    }
+
+    /* هژمارتنا دەمێ مایی ب شێوەیێ بۆکسێن مۆدێرن */
+    .countdown-wrapper {
+      margin-top: 16px;
+      background: #1e1a17;
+      border-radius: 18px;
+      padding: 14px 10px;
+      color: #fff;
+      border: 1px solid #d4af37;
+    }
+
+    .countdown-title {
+      font-size: 12.5px;
+      color: #f3d06b;
+      margin-bottom: 10px;
+    }
+
+    .countdown-boxes {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+      direction: ltr;
+    }
+
+    .time-box {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(212, 175, 55, 0.4);
+      border-radius: 12px;
+      padding: 8px 4px;
+    }
+
+    .time-num {
+      font-size: 18px;
+      font-weight: bold;
+      color: #f3d06b;
+      display: block;
+    }
+
+    .time-label {
+      font-size: 11px;
+      color: #d6d3d1;
+    }
+
+    .footer-note {
+      margin-top: 14px;
+      font-size: 12.5px;
+      color: #78716c;
     }
   </style>
 </head>
 <body>
 
-  <div class="card">
-    <audio id="bgMusic" src="song.mp3" loop></audio>
-    <button id="musicBtn" onclick="toggleMusic()">🎵 لێدانا سترانێ</button>
-
-    <h1>Rahman & Soraya</h1>
-    <p>ب خێرهاتنا هەوە دکەین بۆ ئاهەنگا مە یا هەڤژینیێ</p>
-    <p class="highlight">📅 سێشەمبی • 2026/12/29 • سەعەت 5:00 مەغرب</p>
-    <p>🎤 هونەرمەند: عەباس عاشق</p>
-    <p>📍 جهـ: هۆلا نیوستایل - باژێرێ شێلادزێ</p>
-
-    <a class="phone-btn" href="tel:07514581138">📞 پەیوەندی: 07514581138</a>
-
-    <div id="timer"></div>
+  <!-- قۆناغا ١: زەرفێ نامەیێ (ریسالە) -->
+  <div id="envelope-stage">
+    <div class="stage-hint">✨ کلیکێ ل سەر مۆرا زێڕین بکە بۆ ڤەکرنا ڕیسالێ</div>
+    <div class="envelope-wrapper" id="envelope" onclick="openEnvelope()">
+      <div class="envelope-back"></div>
+      <div class="letter-preview">
+        <h2>Rahman & Soraya</h2>
+        <p>دەعواتنامەیا تایبەت یا ئاهەنگا هەڤژینیێ</p>
+      </div>
+      <div class="envelope-front"></div>
+      <div class="envelope-flap"></div>
+      <div class="wax-seal"><span>R & S</span></div>
+    </div>
   </div>
 
-  <script>
-    const music = document.getElementById("bgMusic");
-    const btn = document.getElementById("musicBtn");
-
-    function toggleMusic() {
-      if (music.paused) {
-        music.play();
-        btn.innerText = "⏸ ڕاوەستاندنا سترانێ";
-      } else {
-        music.pause();
-        btn.innerText = "🎵 لێدانا سترانێ";
-      }
-    }
-
-    const weddingDate = new Date("2026-12-29T17:00:00").getTime();
-    setInterval(function() {
-      const now = new Date().getTime();
-      const distance = weddingDate - now;
-
-      if (distance < 0) {
-        document.getElementById("timer").innerHTML = "🎉 پیرۆز بیت! ئاهەنگ دەستپێکر";
-        return;
-      }
-
-      const days = Math.floor(distance / (1000 * 60 * 60 * 24));
-      const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
-      const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
-      const seconds = Math.floor((distance % (1000 * 60)) / 1000);
-
-      document.getElementById("timer").innerHTML = 
-        `ماوە بۆ ئاهەنگێ:<br>${days} ڕۆژ و ${hours} سەعەت و ${minutes} خولەک و ${seconds} چرکە`;
-    }, 1000);
-  </script>
-
-</body>
-</html>
+  <!-- قۆناغا ٢: کارتا داوەتێ یا مۆدێرن -->
