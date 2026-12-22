@@ -1,466 +1,168 @@
 <!DOCTYPE html>
 <html lang="ku" dir="rtl">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Rahman & Soraya | بانگهێشتا هەڤژینیێ</title>
-  <style>
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    html {
-      scroll-behavior: smooth;
-    }
-
-    body {
-      font-family: Tahoma, Arial, sans-serif;
-      background-color: #0b1f1a;
-      color: #f8f5ee;
-      overflow-x: hidden;
-    }
-
-    .floating-bar {
-      position: fixed;
-      top: 14px;
-      left: 14px;
-      right: 14px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      z-index: 3000;
-      pointer-events: none;
-    }
-
-    .mini-logo {
-      font-family: Georgia, serif;
-      color: #e5c158;
-      font-size: 17px;
-      background: rgba(11, 31, 26, 0.75);
-      padding: 6px 14px;
-      border-radius: 30px;
-      border: 1px solid rgba(229, 193, 88, 0.4);
-      backdrop-filter: blur(6px);
-      pointer-events: auto;
-      opacity: 0;
-      transition: opacity 0.6s;
-    }
-
-    .mini-logo.show {
-      opacity: 1;
-    }
-
-    .controls-group {
-      display: flex;
-      gap: 8px;
-      pointer-events: auto;
-    }
-
-    .pill-btn {
-      background: rgba(11, 31, 26, 0.8);
-      color: #e5c158;
-      border: 1px solid rgba(229, 193, 88, 0.5);
-      padding: 7px 13px;
-      border-radius: 30px;
-      font-size: 12px;
-      font-weight: bold;
-      cursor: pointer;
-      backdrop-filter: blur(6px);
-    }
-
-    .pill-btn.active {
-      background: #e5c158;
-      color: #0b1f1a;
-    }
-
-    #audioCtrl {
-      display: none;
-    }
-
-    #audioCtrl.show {
-      display: inline-block;
-    }
-
-    #gate-overlay {
-      position: fixed;
-      inset: 0;
-      z-index: 2500;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      overflow: hidden;
-      transition: visibility 1s ease;
-    }
-
-    #gate-overlay.done {
-      visibility: hidden;
-      pointer-events: none;
-    }
-
-    .gate-door {
-      position: absolute;
-      top: 0;
-      bottom: 0;
-      width: 50%;
-      background: linear-gradient(160deg, #0f2e26 0%, #071713 100%);
-      transition: transform 1.2s cubic-bezier(0.77, 0, 0.175, 1);
-      z-index: 1;
-    }
-
-    .gate-left {
-      left: 0;
-      border-right: 2px solid #d4af37;
-      box-shadow: inset -15px 0 35px rgba(0, 0, 0, 0.6);
-    }
-
-    .gate-right {
-      right: 0;
-      border-left: 2px solid #d4af37;
-      box-shadow: inset 15px 0 35px rgba(0, 0, 0, 0.6);
-    }
-
-    #gate-overlay.open-gates .gate-left {
-      transform: translateX(-102%);
-    }
-
-    #gate-overlay.open-gates .gate-right {
-      transform: translateX(102%);
-    }
-
-    .gate-center-card {
-      position: relative;
-      z-index: 2;
-      text-align: center;
-      padding: 36px 26px;
-      border-radius: 50%;
-      width: 310px;
-      height: 310px;
-      background: radial-gradient(circle, #13382e 0%, #091c17 100%);
-      border: 2px solid #e5c158;
-      box-shadow: 0 0 0 8px rgba(229, 193, 88, 0.12), 0 20px 50px rgba(0, 0, 0, 0.8);
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      align-items: center;
-      cursor: pointer;
-      transition: transform 0.7s ease, opacity 0.7s ease;
-    }
-
-    #gate-overlay.open-gates .gate-center-card {
-      transform: scale(1.25);
-      opacity: 0;
-    }
-
-    .gate-tag {
-      font-size: 13px;
-      color: #cbb06a;
-      margin-bottom: 8px;
-      letter-spacing: 1px;
-    }
-
-    .gate-names {
-      font-family: Georgia, serif;
-      font-size: 30px;
-      color: #f7df8b;
-      margin-bottom: 8px;
-      line-height: 1.2;
-    }
-
-    .gate-date {
-      font-size: 14px;
-      color: #d8e2dc;
-      letter-spacing: 2px;
-      margin-bottom: 18px;
-    }
-
-    .gate-open-pill {
-      background: linear-gradient(45deg, #c59b27, #f5da7d, #c59b27);
-      color: #0b1f1a;
-      padding: 10px 24px;
-      border-radius: 30px;
-      font-size: 14px;
-      font-weight: bold;
-      box-shadow: 0 4px 15px rgba(229, 193, 88, 0.4);
-      animation: glowPulse 2s infinite;
-    }
-
-    @keyframes glowPulse {
-      0%, 100% { transform: scale(1); }
-      50% { transform: scale(1.06); }
-    }
-
-    #invitation-body {
-      max-width: 480px;
-      margin: 0 auto;
-      padding: 75px 18px 40px;
-    }
-
-    .royal-hero-card {
-      background: linear-gradient(180deg, #12332b 0%, #0c241e 100%);
-      border: 1.5px solid #d4af37;
-      border-radius: 260px 260px 28px 28px;
-      padding: 55px 22px 35px;
-      text-align: center;
-      position: relative;
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
-      margin-bottom: 24px;
-    }
-
-    .royal-hero-card::after {
-      content: "";
-      position: absolute;
-      inset: 8px;
-      border: 1px solid rgba(212, 175, 55, 0.3);
-      border-radius: 252px 252px 22px 22px;
-      pointer-events: none;
-    }
-
-    .bismillah-text {
-      font-size: 13px;
-      color: #cbb06a;
-      margin-bottom: 14px;
-    }
-
-    .ring-emblem {
-      font-size: 34px;
-      margin-bottom: 10px;
-    }
-
-    .hero-couple {
-      font-family: Georgia, serif;
-      font-size: 38px;
-      color: #f7df8b;
-      font-weight: normal;
-      margin-bottom: 14px;
-    }
-
-    .gold-line {
-      height: 1px;
-      width: 70%;
-      margin: 14px auto;
-      background: linear-gradient(to right, transparent, #d4af37, transparent);
-    }
-
-    .invite-msg {
-      font-size: 15px;
-      line-height: 1.85;
-      color: #e6ece9;
-      padding: 0 8px;
-    }
-
-    .timer-panel {
-      background: #f9f5eb;
-      color: #13382e;
-      border-radius: 24px;
-      padding: 24px 16px;
-      text-align: center;
-      margin-bottom: 24px;
-      border: 2px solid #d4af37;
-      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
-    }
-
-    .timer-heading {
-      font-size: 14px;
-      color: #7c5e10;
-      font-weight: bold;
-      margin-bottom: 14px;
-    }
-
-    .timer-grid {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 8px;
-      direction: ltr;
-    }
-
-    .t-box {
-      background: #0f2e26;
-      color: #f7df8b;
-      border-radius: 14px;
-      padding: 12px 4px;
-      border: 1px solid #d4af37;
-    }
-
-    .t-val {
-      font-family: Georgia, serif;
-      font-size: 22px;
-      font-weight: bold;
-      display: block;
-    }
-
-    .t-lbl {
-      font-size: 11px;
-      color: #d8e2dc;
-      margin-top: 3px;
-      display: block;
-    }
-
-    .program-panel {
-      background: linear-gradient(180deg, #12332b 0%, #0d2620 100%);
-      border: 1.5px solid rgba(212, 175, 55, 0.6);
-      border-radius: 24px;
-      padding: 26px 20px;
-      margin-bottom: 24px;
-    }
-
-    .panel-title {
-      text-align: center;
-      font-size: 18px;
-      color: #f7df8b;
-      margin-bottom: 20px;
-    }
-
-    .timeline-list {
-      display: flex;
-      flex-direction: column;
-      gap: 16px;
-    }
-
-    .tl-item {
-      display: flex;
-      align-items: center;
-      gap: 14px;
-      background: rgba(255, 255, 255, 0.04);
-      border: 1px solid rgba(212, 175, 55, 0.25);
-      border-radius: 16px;
-      padding: 14px;
-    }
-
-    .tl-icon {
-      width: 44px;
-      height: 44px;
-      border-radius: 12px;
-      background: rgba(229, 193, 88, 0.15);
-      border: 1px solid #d4af37;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      font-size: 20px;
-      flex-shrink: 0;
-    }
-
-    .tl-info {
-      text-align: start;
-    }
-
-    .tl-sub {
-      font-size: 12px;
-      color: #cbb06a;
-      margin-bottom: 3px;
-    }
-
-    .tl-main {
-      font-size: 15.5px;
-      font-weight: bold;
-      color: #ffffff;
-    }
-
-    .location-panel {
-      background: #f9f5eb;
-      color: #13382e;
-      border-radius: 24px;
-      padding: 26px 20px;
-      text-align: center;
-      border: 2px solid #d4af37;
-      margin-bottom: 24px;
-    }
-
-    .loc-badge {
-      display: inline-block;
-      background: #0f2e26;
-      color: #f7df8b;
-      padding: 5px 14px;
-      border-radius: 20px;
-      font-size: 12px;
-      margin-bottom: 10px;
-    }
-
-    .loc-title {
-      font-size: 22px;
-      font-weight: bold;
-      color: #0b1f1a;
-      margin-bottom: 6px;
-    }
-
-    .loc-city {
-      font-size: 15px;
-      color: #5c4b3b;
-      margin-bottom: 18px;
-    }
-
-    .map-action-btn {
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      gap: 8px;
-      width: 100%;
-      padding: 14px;
-      background: linear-gradient(135deg, #0f2e26, #18473b);
-      color: #f7df8b;
-      border: 1.5px solid #d4af37;
-      border-radius: 14px;
-      text-decoration: none;
-      font-weight: bold;
-      font-size: 15px;
-    }
-
-    .studio-panel {
-      background: linear-gradient(180deg, #12332b 0%, #0d2620 100%);
-      border: 1.5px solid rgba(212, 175, 55, 0.6);
-      border-radius: 24px;
-      padding: 24px 18px;
-      text-align: center;
-    }
-
-    .studio-label {
-      font-size: 13px;
-      color: #cbb06a;
-      margin-bottom: 4px;
-    }
-
-    .studio-name {
-      font-size: 19px;
-      font-weight: bold;
-      color: #f7df8b;
-      margin-bottom: 16px;
-    }
-
-    .phones-wrap {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-      direction: ltr;
-    }
-
-    .phone-card-btn {
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      gap: 6px;
-      background: linear-gradient(45deg, #c59b27, #ebd075);
-      color: #0b1f1a;
-      text-decoration: none;
-      padding: 12px 8px;
-      border-radius: 12px;
-      font-weight: bold;
-      font-size: 14px;
-    }
-
-    .bottom-footer {
-      text-align: center;
-      padding: 28px 10px 10px;
-      font-size: 13px;
-      color: #9eb3ac;
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rahman &amp; Soraya</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Tahoma,Arial,sans-serif;background:#0b1f1a;color:#f8f5ee;overflow-x:hidden}
+.top-nav{position:fixed;top:12px;left:12px;right:12px;display:flex;justify-content:space-between;align-items:center;z-index:900;pointer-events:none}
+.nav-logo{font-family:Georgia,serif;color:#e5c158;background:rgba(11,31,26,.85);padding:6px 14px;border-radius:30px;border:1px solid #d4af37;font-size:15px;pointer-events:auto;opacity:0;transition:.5s}
+.nav-logo.show{opacity:1}
+.nav-btns{display:flex;gap:6px;pointer-events:auto}
+.n-btn{background:rgba(11,31,26,.85);color:#e5c158;border:1px solid #d4af37;padding:6px 12px;border-radius:30px;font-size:12px;font-weight:bold;cursor:pointer}
+.n-btn.active{background:#e5c158;color:#0b1f1a}
+#mBtn{display:none}
+#mBtn.show{display:inline-block}
+#gate{position:fixed;inset:0;z-index:1000;display:flex;justify-content:center;align-items:center;overflow:hidden;transition:visibility 1s}
+#gate.done{visibility:hidden;pointer-events:none}
+.door{position:absolute;top:0;bottom:0;width:50%;background:linear-gradient(160deg,#0f2e26,#061410);transition:transform 1.1s ease;z-index:1}
+.d-left{left:0;border-right:2px solid #d4af37}
+.d-right{right:0;border-left:2px solid #d4af37}
+#gate.open .d-left{transform:translateX(-102%)}
+#gate.open .d-right{transform:translateX(102%)}
+.gate-circle{position:relative;z-index:2;width:290px;height:290px;border-radius:50%;background:radial-gradient(circle,#143b31,#081914);border:2px solid #e5c158;box-shadow:0 0 0 8px rgba(229,193,88,.15),0 20px 50px rgba(0,0,0,.8);display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:20px;cursor:pointer;transition:.7s}
+#gate.open .gate-circle{transform:scale(1.2);opacity:0}
+.g-sub{font-size:13px;color:#cbb06a;margin-bottom:6px}
+.g-names{font-family:Georgia,serif;font-size:28px;color:#f7df8b;line-height:1.2;margin-bottom:8px}
+.g-date{font-size:14px;color:#d8e2dc;letter-spacing:2px;margin-bottom:16px}
+.g-btn{background:linear-gradient(45deg,#c59b27,#f5da7d);color:#0b1f1a;padding:10px 22px;border-radius:30px;font-size:14px;font-weight:bold}
+.wrap{max-width:460px;margin:0 auto;padding:70px 16px 40px}
+.arch-card{background:linear-gradient(180deg,#12332b,#0b211c);border:1.5px solid #d4af37;border-radius:230px 230px 24px 24px;padding:50px 20px 30px;text-align:center;margin-bottom:20px;box-shadow:0 15px 40px rgba(0,0,0,.5)}
+.bismillah{font-size:13px;color:#cbb06a;margin-bottom:10px}
+.ring{font-size:32px;margin-bottom:8px}
+.couple{font-family:Georgia,serif;font-size:36px;color:#f7df8b;font-weight:normal;margin-bottom:12px}
+.line{height:1px;width:70%;margin:12px auto;background:linear-gradient(to right,transparent,#d4af37,transparent)}
+.msg{font-size:15px;line-height:1.8;color:#e6ece9}
+.box-light{background:#f9f5eb;color:#13382e;border-radius:22px;padding:22px 16px;text-align:center;border:2px solid #d4af37;margin-bottom:20px}
+.b-title{font-size:15px;font-weight:bold;color:#7c5e10;margin-bottom:14px}
+.cd-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;direction:ltr}
+.cd-item{background:#0f2e26;color:#f7df8b;border-radius:12px;padding:10px 4px;border:1px solid #d4af37}
+.cd-num{font-family:Georgia,serif;font-size:21px;font-weight:bold;display:block}
+.cd-lbl{font-size:11px;color:#d8e2dc}
+.box-dark{background:linear-gradient(180deg,#12332b,#0c241e);border:1.5px solid rgba(212,175,55,.6);border-radius:22px;padding:22px 16px;margin-bottom:20px}
+.d-title{text-align:center;font-size:17px;color:#f7df8b;margin-bottom:16px;font-weight:bold}
+.row{display:flex;align-items:center;gap:12px;background:rgba(255,255,255,.04);border:1px solid rgba(212,175,55,.25);border-radius:14px;padding:12px;margin-bottom:10px}
+.ico{width:40px;height:40px;border-radius:10px;background:rgba(229,193,88,.15);border:1px solid #d4af37;display:flex;justify-content:center;align-items:center;font-size:18px;flex-shrink:0}
+.r-sub{font-size:12px;color:#cbb06a}
+.r-main{font-size:15px;font-weight:bold;color:#fff}
+.map-btn{display:block;width:100%;padding:13px;background:#0f2e26;color:#f7df8b;border:1.5px solid #d4af37;border-radius:12px;text-decoration:none;font-weight:bold;font-size:14px;margin-top:14px}
+.phones{display:grid;grid-template-columns:1fr 1fr;gap:8px;direction:ltr;margin-top:12px}
+.p-btn{display:block;background:linear-gradient(45deg,#c59b27,#ebd075);color:#0b1f1a;text-decoration:none;padding:11px 6px;border-radius:10px;font-weight:bold;font-size:14px;text-align:center}
+.footer{text-align:center;font-size:13px;color:#9eb3ac;padding-top:10px}
+</style>
 </head>
 <body>
 
-  <audio id="bgMusic" src="song.mp3" loop></audio>
+<audio id="bgMusic" src="song.mp3" loop></audio>
 
-  <div class="floating-bar">
-    <div class="mini-logo" id="miniLogo">R &amp; S</div>
-    <div class="controls-group">
-      <button class="pill-btn active" id="btnKu" onclick="switchLang('ku')">کوردی</button>
+<div class="top-nav">
+  <div class="nav-logo" id="nLogo">R &amp; S</div>
+  <div class="nav-btns">
+    <button class="n-btn active" id="bKu" onclick="setLang('ku')">کوردی</button>
+    <button class="n-btn" id="bEn" onclick="setLang('en')">EN</button>
+    <button class="n-btn" id="mBtn" onclick="toggleAudio()">⏸ ستران</button>
+  </div>
+</div>
+
+<div id="gate">
+  <div class="door d-left"></div>
+  <div class="door d-right"></div>
+  <div class="gate-circle" onclick="openGate()">
+    <div class="g-sub" data-ku="بانگهێشتا هەڤژینیێ" data-en="WEDDING INVITATION">بانگهێشتا هەڤژینیێ</div>
+    <div class="g-names">Rahman<br>&amp;<br>Soraya</div>
+    <div class="g-date">29 • 12 • 2026</div>
+    <div class="g-btn" data-ku="✨ کارتێ ڤەکە" data-en="✨ Open Card">✨ کارتێ ڤەکە</div>
+  </div>
+</div>
+
+<div class="wrap">
+  <div class="arch-card">
+    <div class="bismillah" data-ku="ب ناڤێ خودایێ مەزن و دلۆڤان" data-en="In the name of God">ب ناڤێ خودایێ مەزن و دلۆڤان</div>
+    <div class="ring">💍</div>
+    <h1 class="couple">Rahman &amp; Soraya</h1>
+    <div class="line"></div>
+    <p class="msg" data-ku="ب خێرهاتنا هەوە دکەین بۆ ئاهەنگا مە یا هەڤژینیێ، هاتنا هەوە دێ بیتە جهێ خۆشحالی و شانازیا مە" data-en="We joyfully invite you to our wedding ceremony. Your presence is our honor.">ب خێرهاتنا هەوە دکەین بۆ ئاهەنگا مە یا هەڤژینیێ، هاتنا هەوە دێ بیتە جهێ خۆشحالی و شانازیا مە</p>
+  </div>
+
+  <div class="box-light">
+    <div class="b-title" data-ku="⏳ ماوێ مایی بۆ ئاهەنگێ" data-en="⏳ Countdown">⏳ ماوێ مایی بۆ ئاهەنگێ</div>
+    <div class="cd-grid" id="cdGrid">
+      <div class="cd-item"><span class="cd-num" id="d">0</span><span class="cd-lbl" data-ku="ڕۆژ" data-en="Days">ڕۆژ</span></div>
+      <div class="cd-item"><span class="cd-num" id="h">0</span><span class="cd-lbl" data-ku="سەعەت" data-en="Hours">سەعەت</span></div>
+      <div class="cd-item"><span class="cd-num" id="m">0</span><span class="cd-lbl" data-ku="خولەک" data-en="Mins">خولەک</span></div>
+      <div class="cd-item"><span class="cd-num" id="s">0</span><span class="cd-lbl" data-ku="چرکە" data-en="Secs">چرکە</span></div>
+    </div>
+  </div>
+
+  <div class="box-dark">
+    <div class="d-title" data-ku="✨ پێزانینێن ئاهەنگێ ✨" data-en="✨ Event Details ✨">✨ پێزانینێن ئاهەنگێ ✨</div>
+    <div class="row">
+      <div class="ico">📅</div>
+      <div>
+        <div class="r-sub" data-ku="ڕۆژ و تاریخ" data-en="Date">ڕۆژ و تاریخ</div>
+        <div class="r-main" data-ku="سێشەمبی • 2026/12/29" data-en="Tuesday • 2026/12/29">سێشەمبی • 2026/12/29</div>
+      </div>
+    </div>
+    <div class="row">
+      <div class="ico">⏰</div>
+      <div>
+        <div class="r-sub" data-ku="دەمژمێر" data-en="Time">دەمژمێر</div>
+        <div class="r-main" data-ku="5:00 مەغرب" data-en="5:00 PM">5:00 مەغرب</div>
+      </div>
+    </div>
+    <div class="row">
+      <div class="ico">🎤</div>
+      <div>
+        <div class="r-sub" data-ku="هونەرمەند" data-en="Singer">هونەرمەند</div>
+        <div class="r-main" data-ku="عەباس عاشق" data-en="Abbas Ashiq">عەباس عاشق</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="box-light">
+    <div class="b-title" data-ku="📍 جهێ داوەتێ" data-en="📍 Venue">📍 جهێ داوەتێ</div>
+    <div style="font-size:20px;font-weight:bold;margin-bottom:4px" data-ku="هۆلا نیوستایل" data-en="New Style Hall">هۆلا نیوستایل</div>
+    <div style="font-size:14px;color:#5c4b3b" data-ku="باژێرێ شێلادزێ" data-en="Sheladze">باژێرێ شێلادزێ</div>
+    <a class="map-btn" href="https://google.com" target="_blank" data-ku="🗺️ دیتنا جهی ل سەر نەخشەی" data-en="🗺️ View on Google Maps">🗺️ دیتنا جهی ل سەر نەخشەی</a>
+  </div>
+
+  <div class="box-dark" style="text-align:center">
+    <div class="r-sub" data-ku="📸 وێنەگر و ڤیدیۆ" data-en="📸 Photography">📸 وێنەگر و ڤیدیۆ</div>
+    <div style="font-size:18px;font-weight:bold;color:#f7df8b;margin-top:4px" data-ku="نیوستایل گروپ" data-en="New Style Group">نیوستایل گروپ</div>
+    <div class="phones">
+      <a class="p-btn" href="tel:07504581138">📞 07504581138</a>
+      <a class="p-btn" href="tel:07514581138">📞 07514581138</a>
+    </div>
+  </div>
+
+  <div class="footer">Rahman &amp; Soraya • 2026/12/29</div>
+</div>
+
+<script>
+const music = document.getElementById("bgMusic");
+const mBtn = document.getElementById("mBtn");
+let isOpen = false;
+
+function openGate() {
+  if (isOpen) return;
+  isOpen = true;
+  document.getElementById("gate").classList.add("open");
+  music.play().then(() => { mBtn.innerText = "⏸ ستران"; }).catch(() => { mBtn.innerText = "▶ ستران"; });
+  setTimeout(() => {
+    document.getElementById("gate").classList.add("done");
+    document.getElementById("nLogo").classList.add("show");
+    mBtn.classList.add("show");
+  }, 1050);
+}
+
+function toggleAudio() {
+  if (music.paused) { music.play(); mBtn.innerText = "⏸ ستران"; }
+  else { music.pause(); mBtn.innerText = "▶ ستران"; }
+}
+
+function setLang(l) {
+  document.documentElement.dir = l === "ku" ? "rtl" : "ltr";
+  document.getElementById("bKu").classList.toggle("active", l === "ku");
+  document.getElementById("bEn").classList.toggle("active", l === "en");
