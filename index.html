@@ -22,7 +22,6 @@
       overflow-x: hidden;
     }
 
-    /* دگمەیێن سەرێ شاشێ */
     .floating-bar {
       position: fixed;
       top: 14px;
@@ -84,7 +83,6 @@
       display: inline-block;
     }
 
-    /* ================= قۆناغا ١: دەرگەهێ شاهانە یێ ڤەکرنێ ================= */
     #gate-overlay {
       position: fixed;
       inset: 0;
@@ -131,7 +129,6 @@
       transform: translateX(102%);
     }
 
-    /* نەخشێ بازنەیی ل ناڤەڕاستا دەرگەهی */
     .gate-center-card {
       position: relative;
       z-index: 2;
@@ -194,14 +191,12 @@
       50% { transform: scale(1.06); }
     }
 
-    /* ================= قۆناغا ٢: ناڤەرۆکا کارتا مۆدێرن ================= */
     #invitation-body {
       max-width: 480px;
       margin: 0 auto;
       padding: 75px 18px 40px;
     }
 
-    /* کارتا سەرەکی یا بیک و زاڤا */
     .royal-hero-card {
       background: linear-gradient(180deg, #12332b 0%, #0c241e 100%);
       border: 1.5px solid #d4af37;
@@ -255,7 +250,6 @@
       padding: 0 8px;
     }
 
-    /* هژمارتنا دەمێ مایی */
     .timer-panel {
       background: #f9f5eb;
       color: #13382e;
@@ -303,7 +297,6 @@
       display: block;
     }
 
-    /* خشتێ پێزانینان (Timeline Style) */
     .program-panel {
       background: linear-gradient(180deg, #12332b 0%, #0d2620 100%);
       border: 1.5px solid rgba(212, 175, 55, 0.6);
@@ -364,7 +357,6 @@
       color: #ffffff;
     }
 
-    /* پشکا هۆلا نیو ستایل و نەخشە */
     .location-panel {
       background: #f9f5eb;
       color: #13382e;
@@ -414,7 +406,6 @@
       font-size: 15px;
     }
 
-    /* پشکا وێنەگریێ (نیوستایل گروپ) */
     .studio-panel {
       background: linear-gradient(180deg, #12332b 0%, #0d2620 100%);
       border: 1.5px solid rgba(212, 175, 55, 0.6);
@@ -454,3 +445,22 @@
       padding: 12px 8px;
       border-radius: 12px;
       font-weight: bold;
+      font-size: 14px;
+    }
+
+    .bottom-footer {
+      text-align: center;
+      padding: 28px 10px 10px;
+      font-size: 13px;
+      color: #9eb3ac;
+    }
+  </style>
+</head>
+<body>
+
+  <audio id="bgMusic" src="song.mp3" loop></audio>
+
+  <div class="floating-bar">
+    <div class="mini-logo" id="miniLogo">R &amp; S</div>
+    <div class="controls-group">
+      <button class="pill-btn active" id="btnKu" onclick="switchLang('ku')">کوردی</button>
