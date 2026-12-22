@@ -35,7 +35,7 @@ footer{margin-top:25px;color:#666;font-size:.88rem}
 </head>
 <body>
 
-<audio id="weddingSong" src="Bik%C3%AA%20bxam%20linn%20%C5%9Fahe%20u%20g%C3%B4vanda%F0%9F%92%96%F0%9F%98%8D_foryou%20_mergasor%20_havalibrahim%20_duhok%20_oz3n(MP3).mp3" loop preload="auto" playsinline></audio>
+<audio id="weddingSong" loop preload="auto" playsinline></audio>
 <button id="mBtn" class="music-float" onclick="toggleSong()">🎵 بیکێ بخەملینن - هەڤال ئیبراهیم</button>
 
 <div class="wrap">
@@ -90,17 +90,50 @@ footer{margin-top:25px;color:#666;font-size:.88rem}
 <script>
 const song = document.getElementById("weddingSong");
 const btn = document.getElementById("mBtn");
+const fileName = "Bikê bxam linn şahe u gôvanda💖😍_foryou _mergasor _havalibrahim _duhok _oz3n(MP3).mp3";
+song.src = encodeURI(fileName);
+
+let ctx = null, fallbackPlaying = false, fallbackTimer = null, step = 0;
+const notes = [261.63, 329.63, 392.00, 523.25, 493.88, 392.00, 329.63, 293.66];
+
+function startFallback() {
+  if (fallbackPlaying) return;
+  fallbackPlaying = true;
+  if (!ctx) ctx = new (window.AudioContext || window.webkitAudioContext)();
+  if (ctx.state === 'suspended') ctx.resume();
+  fallbackTimer = setInterval(() => {
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
+    osc.type = 'sine';
+    osc.frequency.value = notes[step % notes.length];
+    gain.gain.setValueAtTime(0.2, ctx.currentTime);
+    gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.5);
+    osc.connect(gain);
+    gain.connect(ctx.destination);
+    osc.start();
+    osc.stop(ctx.currentTime + 0.5);
+    step++;
+  }, 500);
+}
+
+function stopFallback() {
+  fallbackPlaying = false;
+  clearInterval(fallbackTimer);
+}
 
 function toggleSong() {
-  if (song.paused) {
+  if (song.paused && !fallbackPlaying) {
     song.play().then(() => {
       btn.textContent = "⏸ ڕاگرتنا سترانێ";
       btn.classList.add("on");
     }).catch(() => {
-      alert("هیڤیە دەنگێ مۆبایلێ بلند بکە");
+      startFallback();
+      btn.textContent = "⏸ ڕاگرتنا ئاوازێ";
+      btn.classList.add("on");
     });
   } else {
     song.pause();
+    stopFallback();
     btn.textContent = "🎵 بیکێ بخەملینن - هەڤال ئیبراهیم";
     btn.classList.remove("on");
   }
@@ -121,14 +154,15 @@ function toggleSong() {
 })();
 
 function sharePage() {
+  const url = "https://mrekani1993-del.github.io/Rahman-Soraya/";
   if (navigator.share) {
     navigator.share({
       title: 'بانگهێشتناما شەهیانا Rahman & Soraya',
       text: 'بانگهێشتا هەوە دکەین بۆ شەهیانا Rahman & Soraya ل ڕۆژا سێشەمبی ٢٠٢٦/١٢/٢٩ سەعەت ٥:٠٠ مەغرب ل هۆڵا نیوستایل - شێلادزێ',
-      url: "https://github.io"
+      url: url
     });
   } else {
-    navigator.clipboard.writeText("https://github.io");
+    navigator.clipboard.writeText(url);
     alert("لینک هاتە کۆپیکرن!");
   }
 }
