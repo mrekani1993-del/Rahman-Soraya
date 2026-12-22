@@ -141,16 +141,16 @@ body{font-family:Tahoma,Arial,sans-serif;background:#0b1f1a;color:#f8f5ee;overfl
 </div>
 
 <script>
-const music = document.getElementById("bgMusic");
-const mBtn = document.getElementById("mBtn");
-let isOpen = false;
+var music = document.getElementById("bgMusic");
+var mBtn = document.getElementById("mBtn");
+var isOpen = false;
 
 function openGate() {
   if (isOpen) return;
   isOpen = true;
   document.getElementById("gate").classList.add("open");
-  music.play().then(() => { mBtn.innerText = "⏸ ستران"; }).catch(() => { mBtn.innerText = "▶ ستران"; });
-  setTimeout(() => {
+  music.play().then(function() { mBtn.innerText = "⏸ ستران"; }).catch(function() { mBtn.innerText = "▶ ستران"; });
+  setTimeout(function() {
     document.getElementById("gate").classList.add("done");
     document.getElementById("nLogo").classList.add("show");
     mBtn.classList.add("show");
@@ -166,3 +166,4 @@ function setLang(l) {
   document.documentElement.dir = l === "ku" ? "rtl" : "ltr";
   document.getElementById("bKu").classList.toggle("active", l === "ku");
   document.getElementById("bEn").classList.toggle("active", l === "en");
+  var items = document.querySelectorAll("[data-ku]");
