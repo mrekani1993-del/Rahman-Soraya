@@ -7,13 +7,10 @@
 <link href="https://googleapis.com" rel="stylesheet">
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
-body{font-family:'Noto Kufi Arabic',sans-serif;background:#fdfbf7;color:#2c2c2c;text-align:center;line-height:1.9}
+body{font-family:'Noto Kufi Arabic',sans-serif;background:#fdfbf7;color:#2c2c2c;text-align:center;line-height:1.9;padding-bottom:85px}
 .en{font-family:'Playfair Display',serif}
-.wrap{max-width:540px;margin:0 auto;padding:20px 16px 45px}
-.music-bar{margin-bottom:16px}
-.music-btn{background:#fff;border:1.5px solid #b89146;color:#3b4a3f;padding:10px 24px;border-radius:30px;font-family:inherit;font-size:.95rem;font-weight:700;cursor:pointer;box-shadow:0 4px 12px rgba(184,145,70,.18);display:inline-flex;align-items:center;gap:8px}
-.music-btn.playing{background:#3b4a3f;color:#fff;border-color:#3b4a3f}
-.arch{background:#fff;border:2px solid #b89146;border-radius:240px 240px 20px 20px;padding:55px 20px 40px;box-shadow:0 10px 30px rgba(184,145,70,.12);margin-bottom:22px}
+.wrap{max-width:540px;margin:0 auto;padding:24px 16px 30px}
+.arch{background:#fff;border:2px solid #b89146;border-radius:240px 240px 20px 20px;padding:60px 20px 40px;box-shadow:0 10px 30px rgba(184,145,70,.12);margin-bottom:22px}
 .badge{display:inline-block;background:#f3ece0;color:#3b4a3f;padding:4px 16px;border-radius:20px;font-size:.9rem;font-weight:700;margin:10px 0}
 h1{font-size:2.9rem;color:#3b4a3f;line-height:1.2;margin:8px 0}
 .amp{color:#b89146;font-style:italic}
@@ -32,19 +29,16 @@ h2{color:#3b4a3f;font-size:1.3rem;margin-bottom:12px}
 .btn{display:inline-block;background:#3b4a3f;color:#fff;text-decoration:none;padding:11px 26px;border-radius:28px;font-size:.95rem;font-weight:700;margin-top:14px;border:none;cursor:pointer;font-family:inherit}
 .call{display:block;max-width:230px;margin:10px auto 0;padding:9px 18px;border-radius:25px;border:1.5px solid #3b4a3f;color:#3b4a3f;text-decoration:none;font-weight:700;direction:ltr}
 footer{margin-top:25px;color:#666;font-size:.88rem}
+.music-float{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);background:#3b4a3f;color:#fff;border:2px solid #b89146;padding:12px 24px;border-radius:40px;font-family:inherit;font-size:.95rem;font-weight:700;box-shadow:0 6px 20px rgba(0,0,0,.3);cursor:pointer;z-index:999;white-space:nowrap}
+.music-float.on{background:#b89146;color:#fff;border-color:#3b4a3f}
 </style>
 </head>
 <body>
 
-<audio id="bgMusic" loop preload="auto" playsinline>
-  <source src="https://soundhelix.com" type="audio/mpeg">
-</audio>
+<audio id="weddingSong" loop preload="auto" playsinline></audio>
+<button id="mBtn" class="music-float" onclick="toggleSong()">🎵 بیکێ بخەملینن - هەڤال ئیبراهیم</button>
 
 <div class="wrap">
-  <div class="music-bar">
-    <button id="musicBtn" class="music-btn" onclick="toggleMusic()">🎵 لێدانا سترانا شەهیانێ</button>
-  </div>
-
   <div class="arch">
     <p style="color:#b89146;font-size:.95rem">ب ناڤێ خودایێ مەزن و دلۆڤان</p>
     <span class="badge">بانگهێشتناما شەهیانێ</span>
@@ -94,21 +88,36 @@ footer{margin-top:25px;color:#666;font-size:.88rem}
 </div>
 
 <script>
-const audio = document.getElementById("bgMusic");
-const mBtn = document.getElementById("musicBtn");
+const song = document.getElementById("weddingSong");
+const btn = document.getElementById("mBtn");
 
-function toggleMusic() {
-  if (audio.paused) {
-    audio.play().then(() => {
-      mBtn.innerHTML = "⏸ ڕاگرتنا سترانێ";
-      mBtn.classList.add("playing");
-    }).catch(err => {
-      alert("هیڤیە دەنگێ مۆبایلا خۆ بلند بکە");
+fetch("https://github.com")
+  .then(r => r.json())
+  .then(files => {
+    const audioFile = files.find(f => /\.(mp3|m4a|ogg|wav)$/i.test(f.name));
+    if (audioFile) {
+      song.src = encodeURI(audioFile.name);
+    } else {
+      song.src = "song.mp3";
+    }
+  })
+  .catch(() => {
+    song.src = "song.mp3";
+  });
+
+function toggleSong() {
+  if (!song.src) song.src = "song.mp3";
+  if (song.paused) {
+    song.play().then(() => {
+      btn.textContent = "⏸ ڕاگرتنا سترانێ";
+      btn.classList.add("on");
+    }).catch(() => {
+      alert("هیڤیە دەنگێ مۆبایلێ بلند بکە یان ١ خولەکێ چاڤەڕێ بە");
     });
   } else {
-    audio.pause();
-    mBtn.innerHTML = "🎵 لێدانا سترانا شەهیانێ";
-    mBtn.classList.remove("playing");
+    song.pause();
+    btn.textContent = "🎵 بیکێ بخەملینن - هەڤال ئیبراهیم";
+    btn.classList.remove("on");
   }
 }
 
@@ -131,10 +140,10 @@ function sharePage() {
     navigator.share({
       title: 'بانگهێشتناما شەهیانا Rahman & Soraya',
       text: 'بانگهێشتا هەوە دکەین بۆ شەهیانا Rahman & Soraya ل ڕۆژا سێشەمبی ٢٠٢٦/١٢/٢٩ سەعەت ٥:٠٠ مەغرب ل هۆڵا نیوستایل - شێلادزێ',
-      url: window.location.href
+      url: "https://github.io"
     });
   } else {
-    navigator.clipboard.writeText(window.location.href);
+    navigator.clipboard.writeText("https://github.io");
     alert("لینک هاتە کۆپیکرن!");
   }
 }
