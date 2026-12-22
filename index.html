@@ -11,7 +11,7 @@ body{font-family:'Noto Kufi Arabic',sans-serif;background:#fdfbf7;color:#2c2c2c;
 .en{font-family:'Playfair Display',serif}
 .wrap{max-width:540px;margin:0 auto;padding:20px 16px 45px}
 .music-bar{margin-bottom:16px}
-.music-btn{background:#fff;border:1.5px solid #b89146;color:#3b4a3f;padding:8px 20px;border-radius:30px;font-family:inherit;font-size:.92rem;font-weight:700;cursor:pointer;box-shadow:0 4px 12px rgba(184,145,70,.15);display:inline-flex;align-items:center;gap:8px}
+.music-btn{background:#fff;border:1.5px solid #b89146;color:#3b4a3f;padding:10px 24px;border-radius:30px;font-family:inherit;font-size:.95rem;font-weight:700;cursor:pointer;box-shadow:0 4px 12px rgba(184,145,70,.18);display:inline-flex;align-items:center;gap:8px}
 .music-btn.playing{background:#3b4a3f;color:#fff;border-color:#3b4a3f}
 .arch{background:#fff;border:2px solid #b89146;border-radius:240px 240px 20px 20px;padding:55px 20px 40px;box-shadow:0 10px 30px rgba(184,145,70,.12);margin-bottom:22px}
 .badge{display:inline-block;background:#f3ece0;color:#3b4a3f;padding:4px 16px;border-radius:20px;font-size:.9rem;font-weight:700;margin:10px 0}
@@ -36,8 +36,8 @@ footer{margin-top:25px;color:#666;font-size:.88rem}
 </head>
 <body>
 
-<audio id="bgMusic" loop preload="auto">
-  <source src="https://pixabay.com" type="audio/mpeg">
+<audio id="bgMusic" loop preload="auto" playsinline>
+  <source src="https://soundhelix.com" type="audio/mpeg">
 </audio>
 
 <div class="wrap">
@@ -99,25 +99,18 @@ const mBtn = document.getElementById("musicBtn");
 
 function toggleMusic() {
   if (audio.paused) {
-    audio.play();
-    mBtn.innerHTML = "⏸ ڕاگرتنا سترانێ";
-    mBtn.classList.add("playing");
+    audio.play().then(() => {
+      mBtn.innerHTML = "⏸ ڕاگرتنا سترانێ";
+      mBtn.classList.add("playing");
+    }).catch(err => {
+      alert("هیڤیە دەنگێ مۆبایلا خۆ بلند بکە");
+    });
   } else {
     audio.pause();
     mBtn.innerHTML = "🎵 لێدانا سترانا شەهیانێ";
     mBtn.classList.remove("playing");
   }
 }
-
-document.body.addEventListener("click", function autoStart(e) {
-  if (e.target.id !== "musicBtn" && audio.paused) {
-    audio.play().then(() => {
-      mBtn.innerHTML = "⏸ ڕاگرتنا سترانێ";
-      mBtn.classList.add("playing");
-    }).catch(() => {});
-  }
-  document.body.removeEventListener("click", autoStart);
-}, { once: true });
 
 (function() {
   var target = new Date(2026, 11, 29, 17, 0, 0).getTime();
