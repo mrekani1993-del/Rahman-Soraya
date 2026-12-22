@@ -3,286 +3,300 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>شەهیانا Rahman & Soraya</title>
+    <title>بانگهێشتناما شەهیانا Rahman & Soraya</title>
     <link href="https://googleapis.com" rel="stylesheet">
     <style>
-        * { box-sizing: border-box; margin: 0; padding: 0; }
+        :root {
+            --bg-main: #fdfbf7;
+            --card-bg: #ffffff;
+            --olive: #3b4a3f;
+            --gold: #b89146;
+            --gold-soft: #f3ece0;
+            --text-dark: #2c2c2c;
+            --text-gray: #666666;
+        }
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
         body {
             font-family: 'Noto Kufi Arabic', sans-serif;
-            background-color: #1c1815;
-            color: #f5efe6;
+            background-color: var(--bg-main);
+            color: var(--text-dark);
             text-align: center;
-            overflow-x: hidden;
-            line-height: 1.8;
+            line-height: 1.9;
         }
-        .en { font-family: 'Playfair Display', serif; }
+        .en {
+            font-family: 'Cormorant Garamond', serif;
+        }
+        .wrapper {
+            max-width: 560px;
+            margin: 0 auto;
+            padding: 25px 16px 50px;
+        }
 
-        /* پەردا زەرفی یا دەستپێکێ */
-        #envelope-screen {
-            position: fixed;
-            inset: 0;
-            background: radial-gradient(circle at center, #2c241e 0%, #14110f 100%);
-            z-index: 9999;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            align-items: center;
-            padding: 20px;
-            transition: opacity 0.8s ease, visibility 0.8s ease;
+        /* چوارچۆڤێ شاهانە یێ دەستپێکێ */
+        .hero-arch {
+            background: var(--card-bg);
+            border: 2px solid var(--gold);
+            border-radius: 260px 260px 24px 24px;
+            padding: 65px 25px 45px;
+            box-shadow: 0 12px 35px rgba(184, 145, 70, 0.12);
+            position: relative;
+            margin-bottom: 28px;
         }
-        #envelope-screen.hidden {
-            opacity: 0;
-            visibility: hidden;
+        .hero-arch::before {
+            content: "";
+            position: absolute;
+            inset: 8px;
+            border: 1px solid var(--gold-soft);
+            border-radius: 252px 252px 18px 18px;
             pointer-events: none;
         }
-        .top-label {
-            color: #d4af37;
-            font-size: 1.1rem;
-            margin-bottom: 8px;
+        .bismillah {
+            color: var(--gold);
+            font-size: 1rem;
+            margin-bottom: 12px;
         }
-        .couple-title {
-            font-size: 2.6rem;
-            color: #ffffff;
-            margin-bottom: 5px;
-        }
-        .date-sub {
-            color: #cbbba0;
-            letter-spacing: 3px;
-            margin-bottom: 30px;
-            direction: ltr;
-        }
-        .envelope-box {
-            width: 300px;
-            height: 200px;
-            background: #e8dcc8;
-            border-radius: 12px;
-            position: relative;
-            box-shadow: 0 20px 50px rgba(0,0,0,0.7);
-            cursor: pointer;
-            overflow: hidden;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            transition: transform 0.3s ease;
-        }
-        .envelope-box:hover { transform: scale(1.03); }
-        .envelope-flap {
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 0;
-            height: 0;
-            border-left: 150px solid transparent;
-            border-right: 150px solid transparent;
-            border-top: 115px solid #d5c4a8;
-        }
-        .wax-seal {
-            width: 58px;
-            height: 58px;
-            background: #7c2d12;
-            border: 2px solid #d4af37;
-            border-radius: 50%;
-            color: #f5efe6;
-            font-size: 1.6rem;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            z-index: 2;
-            box-shadow: 0 4px 12px rgba(0,0,0,0.4);
-        }
-        .open-btn {
-            margin-top: 28px;
-            background: transparent;
-            color: #d4af37;
-            border: 1px solid #d4af37;
-            padding: 10px 30px;
-            border-radius: 30px;
-            font-size: 1.05rem;
-            font-family: inherit;
-            cursor: pointer;
-            transition: 0.3s;
-        }
-        .open-btn:hover {
-            background: #d4af37;
-            color: #1c1815;
-        }
-
-        /* ناڤەڕۆکا سەرەکی پشتی ڤەکرنێ */
-        .container {
-            max-width: 600px;
-            margin: 0 auto;
-            padding: 40px 20px;
-        }
-        .hero {
-            padding: 40px 15px;
-            border-bottom: 1px solid #3a3026;
-        }
-        .card {
-            background: #251f1b;
-            border: 1px solid #3d332a;
-            border-radius: 16px;
-            padding: 28px 20px;
-            margin-top: 25px;
-            box-shadow: 0 10px 25px rgba(0,0,0,0.3);
-        }
-        h2 {
-            color: #d4af37;
-            font-size: 1.45rem;
+        .invite-badge {
+            display: inline-block;
+            background: var(--gold-soft);
+            color: var(--olive);
+            padding: 4px 18px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 600;
             margin-bottom: 15px;
         }
-        .countdown {
-            display: flex;
-            justify-content: center;
+        h1 {
+            font-size: 3.1rem;
+            color: var(--olive);
+            line-height: 1.2;
+            margin: 10px 0;
+        }
+        .amp {
+            color: var(--gold);
+            font-style: italic;
+            font-size: 2.6rem;
+        }
+        .hero-desc {
+            color: var(--text-gray);
+            font-size: 1rem;
+            margin: 15px auto 22px;
+            max-width: 400px;
+        }
+        .date-pill {
+            display: inline-block;
+            border-top: 1px solid var(--gold);
+            border-bottom: 1px solid var(--gold);
+            padding: 6px 24px;
+            font-size: 1.35rem;
+            font-weight: 700;
+            color: var(--olive);
+            letter-spacing: 2px;
+            direction: ltr;
+        }
+
+        /* کارتێن زانیاریان */
+        .section-box {
+            background: var(--card-bg);
+            border-radius: 20px;
+            padding: 30px 20px;
+            margin-bottom: 22px;
+            border: 1px solid #ece5d8;
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.03);
+        }
+        .section-title {
+            color: var(--olive);
+            font-size: 1.35rem;
+            margin-bottom: 6px;
+        }
+        .ornament {
+            color: var(--gold);
+            font-size: 1.2rem;
+            margin-bottom: 16px;
+        }
+
+        /* ژمارتنا ڕۆژان */
+        .timer-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
             gap: 10px;
             direction: ltr;
-            margin-top: 15px;
+            margin-top: 12px;
         }
-        .time-box {
-            background: #171310;
-            border: 1px solid #4a3d31;
-            border-radius: 10px;
-            padding: 12px 8px;
-            min-width: 68px;
+        .timer-item {
+            background: var(--bg-main);
+            border: 1px solid #e5dccb;
+            border-radius: 14px;
+            padding: 12px 5px;
         }
-        .time-box span {
+        .timer-item span {
             display: block;
-            font-size: 1.5rem;
-            font-weight: bold;
-            color: #d4af37;
+            font-size: 1.6rem;
+            font-weight: 700;
+            color: var(--olive);
         }
-        .time-box small {
-            font-size: 0.8rem;
-            color: #bbaea0;
+        .timer-item small {
+            font-size: 0.78rem;
+            color: var(--gold);
+            font-weight: 600;
         }
-        .info-row {
-            padding: 12px 0;
-            border-bottom: 1px dashed #3d332a;
-            font-size: 1.05rem;
+
+        /* خشتێ زانیاریان */
+        .detail-list {
+            text-align: center;
         }
-        .info-row:last-child { border-bottom: none; }
-        .gold-btn {
+        .detail-item {
+            padding: 14px 0;
+            border-bottom: 1px solid #f2ece1;
+        }
+        .detail-item:last-child {
+            border-bottom: none;
+            padding-bottom: 0;
+        }
+        .detail-label {
+            display: block;
+            font-size: 0.88rem;
+            color: var(--gold);
+            font-weight: 600;
+        }
+        .detail-value {
+            font-size: 1.15rem;
+            font-weight: 700;
+            color: var(--olive);
+        }
+
+        /* دوگمە */
+        .btn-olive {
             display: inline-block;
-            background: #d4af37;
-            color: #1c1815;
+            background: var(--olive);
+            color: #ffffff;
             text-decoration: none;
-            padding: 11px 26px;
+            padding: 12px 28px;
             border-radius: 30px;
-            font-weight: bold;
+            font-size: 0.98rem;
+            font-weight: 600;
             margin-top: 15px;
             border: none;
             cursor: pointer;
             font-family: inherit;
-            font-size: 1rem;
+            transition: 0.3s;
         }
-        .phone-btn {
-            display: block;
-            background: #171310;
-            color: #d4af37;
-            border: 1px solid #d4af37;
-            text-decoration: none;
-            padding: 10px;
-            border-radius: 25px;
-            margin: 10px auto 0;
+        .btn-olive:hover {
+            background: var(--gold);
+        }
+        .call-group {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            align-items: center;
+            margin-top: 15px;
+        }
+        .call-btn {
+            display: inline-block;
+            width: 100%;
             max-width: 240px;
+            padding: 10px 20px;
+            border-radius: 25px;
+            border: 1.5px solid var(--olive);
+            color: var(--olive);
+            text-decoration: none;
+            font-weight: 700;
             direction: ltr;
+            transition: 0.3s;
+        }
+        .call-btn:hover {
+            background: var(--olive);
+            color: #ffffff;
         }
         footer {
-            margin-top: 40px;
-            padding: 25px;
-            color: #9e9182;
+            margin-top: 30px;
+            color: var(--text-gray);
             font-size: 0.9rem;
-            border-top: 1px solid #3a3026;
         }
     </style>
 </head>
 <body>
 
-    <!-- شاشا زەرفی -->
-    <div id="envelope-screen" onclick="openInvitation()">
-        <p class="top-label">بانگهێشتناما شەهیانێ</p>
-        <h1 class="couple-title en">Rahman &amp; Soraya</h1>
-        <p class="date-sub en">29 / 12 / 2026</p>
-        
-        <div class="envelope-box">
-            <div class="envelope-flap"></div>
-            <div class="wax-seal en">&amp;</div>
-        </div>
-
-        <button class="open-btn">بانگهێشتێ ڤەکە ↓</button>
-    </div>
-
-    <!-- پەڕا بانگهێشتنامێ -->
-    <div class="container">
-        <div class="hero">
-            <p style="color: #d4af37;">ب ناڤێ خودایێ مەزن و دلۆڤان</p>
-            <h1 class="couple-title en" style="margin-top: 10px;">Rahman &amp; Soraya</h1>
-            <p style="color: #d8cfc4; margin-top: 10px;">دگەل خێزانێن خۆ، ب خۆشحالی ڤە بانگهێشتا هەوە دکەین بۆ ئاهەنگا شەهیانا مە</p>
+    <div class="wrapper">
+        <!-- پشکا دەستپێکێ -->
+        <div class="hero-arch">
+            <p class="bismillah">ب ناڤێ خودایێ مەزن و دلۆڤان</p>
+            <span class="invite-badge">بانگهێشتناما شەهیانێ</span>
+            <h1 class="en">Rahman <span class="amp">&amp;</span> Soraya</h1>
+            <p class="hero-desc">دگەل خێزانێن خۆ، ب خۆشحالی ڤە بانگهێشتا هەوە دکەین بۆ ئامادەبوون د ئاهەنگا شەهیانا مە دا</p>
+            <div class="date-pill en">2026 . 12 . 29</div>
         </div>
 
         <!-- دەمژمێر -->
-        <div class="card">
-            <h2>دەمێ مای بۆ شەهیانێ</h2>
-            <div class="countdown" id="countdown">
-                <div class="time-box"><span id="days">00</span><small>ڕۆژ</small></div>
-                <div class="time-box"><span id="hours">00</span><small>دەمژمێر</small></div>
-                <div class="time-box"><span id="minutes">00</span><small>خولەک</small></div>
-                <div class="time-box"><span id="seconds">00</span><small>چرکە</small></div>
+        <div class="section-box">
+            <h2 class="section-title">دەمێ مای بۆ شەهیانێ</h2>
+            <div class="ornament">❖</div>
+            <div class="timer-grid" id="countdown">
+                <div class="timer-item"><span id="days">00</span><small>ڕۆژ</small></div>
+                <div class="timer-item"><span id="hours">00</span><small>دەمژمێر</small></div>
+                <div class="timer-item"><span id="minutes">00</span><small>خولەک</small></div>
+                <div class="timer-item"><span id="seconds">00</span><small>چرکە</small></div>
             </div>
         </div>
 
         <!-- زانیاریێن شەهیانێ -->
-        <div class="card">
-            <h2>زانیاریێن ئاهەنگێ</h2>
-            <div class="info-row">📅 <strong>ڕۆژ و ڕێکەفت:</strong> سێشەمبی، ٢٠٢٦/١٢/٢٩</div>
-            <div class="info-row">⏰ <strong>دەمژمێر:</strong> 5:00 مەغرب</div>
-            <div class="info-row">🎤 <strong>ب پشکداریا هونەرمەند:</strong> عەباس عاشق</div>
+        <div class="section-box">
+            <h2 class="section-title">زانیاریێن ئاهەنگێ</h2>
+            <div class="ornament">❖</div>
+            <div class="detail-list">
+                <div class="detail-item">
+                    <span class="detail-label">ڕۆژ و ڕێکەفت</span>
+                    <span class="detail-value">سێشەمبی • ٢٠٢٦/١٢/٢٩</span>
+                </div>
+                <div class="detail-item">
+                    <span class="detail-label">دەمژمێر</span>
+                    <span class="detail-value">سەعەت 5:00 مەغرب</span>
+                </div>
+                <div class="detail-item">
+                    <span class="detail-label">هونەرمەندێ شەهیانێ</span>
+                    <span class="detail-value">عەباس عاشق (Abbas Ashiq)</span>
+                </div>
+            </div>
         </div>
 
         <!-- جهێ هۆڵێ -->
-        <div class="card">
-            <h2>جهێ ئاهەنگێ</h2>
-            <h3 class="en" style="font-size: 1.6rem; color: #fff;">New Style Hall</h3>
-            <p style="color: #cbbba0;">هۆڵا نیوستایل - باژێرێ شێلادزێ</p>
-            <a href="https://google.com" target="_blank" class="gold-btn">جهی ب تەمامی ببینە ↗</a>
+        <div class="section-box">
+            <h2 class="section-title">جهێ ئاهەنگێ</h2>
+            <div class="ornament">❖</div>
+            <p class="detail-value" style="font-size: 1.3rem;">هۆڵا نیوستایل (New Style Hall)</p>
+            <p style="color: var(--text-gray);">باژێرێ شێلادزێ</p>
+            <a href="https://google.com" target="_blank" class="btn-olive">دیتنا جهی ل سەر نەخشەی 📍</a>
         </div>
 
-        <!-- تیمێ وێنەگرتنێ -->
-        <div class="card">
-            <h2>وێنەگرتن</h2>
-            <h3 style="font-size: 1.3rem;">نیوستایل گروپ (New Style Group)</h3>
-            <p style="color: #cbbba0; font-size: 0.95rem;">ژمارێن تەلەفۆنێن وێنەگریێ:</p>
-            <a href="tel:07504581138" class="phone-btn">📞 0750 458 11 38</a>
-            <a href="tel:07514581138" class="phone-btn">📞 0751 458 11 38</a>
+        <!-- وێنەگرتن -->
+        <div class="section-box">
+            <h2 class="section-title">وێنەگرتنا شەهیانێ</h2>
+            <div class="ornament">❖</div>
+            <p class="detail-value">نیوستایل گروپ (New Style Group)</p>
+            <p style="color: var(--text-gray); font-size: 0.92rem;">ژمارێن تەلەفۆنێن وێنەگریێ:</p>
+            <div class="call-group">
+                <a href="tel:07504581138" class="call-btn">📞 0750 458 11 38</a>
+                <a href="tel:07514581138" class="call-btn">📞 0751 458 11 38</a>
+            </div>
         </div>
 
-        <button class="gold-btn" onclick="shareLink()">شەیرکرنا بانگهێشتنامێ ↗</button>
+        <!-- دوگما شەیرکرنێ -->
+        <button class="btn-olive" onclick="shareInvite()" style="width: 100%; max-width: 300px;">شەیرکرنا بانگهێشتنامێ ↗</button>
 
         <footer>
-            <p class="en" style="color: #d4af37; font-size: 1.2rem;">Rahman &amp; Soraya</p>
-            <p>2026/12/29 • New Style Hall - Shladze</p>
+            <p class="en" style="font-size: 1.3rem; color: var(--olive); font-weight: 700;">Rahman &amp; Soraya</p>
+            <p>٢٠٢٦/١٢/٢٩ • هۆڵا نیوستایل - شێلادزێ</p>
         </footer>
     </div>
 
     <script>
-        function openInvitation() {
-            document.getElementById('envelope-screen').classList.add('hidden');
-        }
-
         const weddingDate = new Date("December 29, 2026 17:00:00").getTime();
+
         setInterval(function() {
             const now = new Date().getTime();
             const distance = weddingDate - now;
-            if (distance < 0) {
-                document.getElementById("countdown").innerHTML = "<p style='color:#d4af37'>شەهیان دەستپێکر! پیرۆز بیت</p>";
-                return;
-            }
-            document.getElementById("days").innerText = Math.floor(distance / (1000 * 60 * 60 * 24));
-            document.getElementById("hours").innerText = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
-            document.getElementById("minutes").innerText = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
-            document.getElementById("seconds").innerText = Math.floor((distance % (1000 * 60)) / 1000);
-        }, 1000);
 
-        function shareLink() {
-            if (navigator.share) {
-                navigator.share({
-                    title: 'بانگهێشتناما شەهیانا Rahman & Soraya',
+            if (distance < 0) {
