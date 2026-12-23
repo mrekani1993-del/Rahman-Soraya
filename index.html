@@ -69,11 +69,11 @@
         .bismillah {
             font-size: 1.05rem;
             color: var(--gold-bright);
-            margin-bottom: 14px;
+            margin-bottom: 12px;
         }
         .ring-icon {
             font-size: 2.3rem;
-            margin: 8px 0 14px;
+            margin: 8px 0 12px;
         }
         .couple-title {
             font-family: 'Cinzel', serif;
@@ -87,14 +87,14 @@
         .welcome-msg {
             font-size: 0.98rem;
             color: #e5e7eb;
-            margin-bottom: 26px;
+            margin-bottom: 24px;
             padding: 0 6px;
         }
         .section-heading {
             color: var(--gold-bright);
-            font-size: 1.15rem;
+            font-size: 1.12rem;
             font-weight: 700;
-            margin: 26px 0 16px;
+            margin: 24px 0 14px;
             display: flex;
             align-items: center;
             justify-content: center;
@@ -104,7 +104,7 @@
             display: grid;
             grid-template-columns: repeat(4, 1fr);
             gap: 8px;
-            margin-bottom: 28px;
+            margin-bottom: 26px;
         }
         .time-box {
             background: var(--box-bg);
@@ -125,13 +125,13 @@
         .divider {
             height: 1px;
             background: linear-gradient(90deg, transparent, var(--gold-border), transparent);
-            margin: 24px 0;
+            margin: 22px 0;
         }
         .info-list {
             display: flex;
             flex-direction: column;
             gap: 12px;
-            margin-bottom: 24px;
+            margin-bottom: 22px;
         }
         .info-box {
             background: var(--box-bg);
@@ -193,33 +193,51 @@
             object-fit: cover;
             display: block;
         }
-        .phone-title {
-            font-size: 0.95rem;
-            color: var(--text-muted);
-            margin-bottom: 12px;
+        .studio-card {
+            background: linear-gradient(180deg, rgba(229, 184, 75, 0.1) 0%, rgba(28, 33, 43, 0.9) 100%);
+            border: 1px solid var(--gold-border);
+            border-radius: 18px;
+            padding: 18px 14px;
+            margin-bottom: 22px;
+        }
+        .studio-name {
+            color: var(--gold-bright);
+            font-size: 1.1rem;
+            font-weight: 700;
+            margin-bottom: 6px;
+        }
+        .studio-tagline {
+            color: #e5e7eb;
+            font-size: 0.9rem;
+            margin-bottom: 14px;
         }
         .phone-grid {
             display: grid;
             grid-template-columns: repeat(2, 1fr);
             gap: 10px;
-            margin-bottom: 24px;
         }
         .phone-btn {
             background: var(--box-bg);
             border: 1.5px solid var(--gold);
             color: var(--gold-bright);
             text-decoration: none;
-            padding: 11px 6px;
+            padding: 10px 6px;
             border-radius: 12px;
             font-weight: 700;
             font-size: 0.92rem;
             direction: ltr;
+            display: block;
         }
         .footer-sig {
             color: var(--text-muted);
-            font-size: 0.9rem;
+            font-size: 0.88rem;
             padding-top: 14px;
             border-top: 1px solid rgba(255, 255, 255, 0.08);
+            line-height: 1.9;
+        }
+        .designer-credit {
+            color: var(--gold);
+            font-weight: 600;
         }
     </style>
 </head>
@@ -257,23 +275,23 @@
         <div class="info-list">
             <div class="info-box">
                 <div class="info-label">📅 رۆژ و رێکەفت</div>
-                <div class="info-value">سێشەمبێ • 2026/12/29</div>
+                <div class="info-value">سێشەمبی • 2026/12/29</div>
             </div>
 
             <div class="info-box">
                 <div class="info-label">⏰ دەم</div>
-                <div class="info-value">5:00 مەغرب</div>
+                <div class="info-value">سەعەت 5:00 مەغرب</div>
             </div>
 
             <div class="info-box">
                 <div class="info-label">🎤 هونەرمەند</div>
-                <div class="info-value">عەباس عاشق و محەمەد عەباس</div>
+                <div class="info-value">عەباس عاشق و محمد عەباس</div>
             </div>
 
             <div class="info-box">
                 <div class="info-label">📍 جهێ ئاهەنگێ</div>
-                <div class="info-value">هۆلا نیوستایل - باژێڕێ شێلادزێ</div>
-                <div class="hall-photo" id="hallBox">
+                <div class="info-value">هۆلا نیوستایل • باژێڕێ شێلادزێ</div>
+                <div class="hall-photo">
                     <img src="hall.jpg" alt="هۆلا نیوستایل" onerror="findImage(this, 'hall', true)">
                 </div>
                 <a href="https://google.com" target="_blank" class="map-btn">
@@ -289,17 +307,3 @@
             <div class="album-frame">
                 <img src="photo1.jpg" alt="وێنێ ١" onerror="findImage(this, 'photo1', true)">
             </div>
-            <div class="album-frame">
-                <img src="photo2.jpg" alt="وێنێ ٢" onerror="findImage(this, 'photo2', true)">
-            </div>
-            <div class="album-frame">
-                <img src="photo3.jpg" alt="وێنێ ٣" onerror="findImage(this, 'photo3', true)">
-            </div>
-            <div class="album-frame">
-                <img src="photo4.jpg" alt="وێنێ ٤" onerror="findImage(this, 'photo4', true)">
-            </div>
-        </div>
-
-        <div class="phone-title">📞 ژمارێن وێنەگری</div>
-        <div class="phone-grid">
-            <a href="tel:&#48;7514581138" class="phone-btn">&#48;751 458 1138</a>
