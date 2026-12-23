@@ -3,15 +3,14 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Rahman & Soraya - بانگهێشتا هەڤژینیێ</title>
-    <link href="https://googleapis.com" rel="stylesheet">
+    <title>Rahman &amp; Soraya - بانگهێشتا هەڤژینیێ</title>
     <style>
         :root {
             --gold: #d4af37;
             --gold-light: #f3e5ab;
             --gold-dark: #aa8220;
             --bg-dark: #0b0e14;
-            --card-bg: rgba(20, 25, 35, 0.92);
+            --card-bg: rgba(20, 25, 35, 0.94);
             --text-light: #f8f9fa;
             --text-muted: #cbd5e1;
         }
@@ -21,7 +20,7 @@
             box-sizing: border-box;
         }
         body {
-            font-family: 'Noto Kufi Arabic', Tahoma, sans-serif;
+            font-family: Tahoma, Arial, sans-serif;
             background-color: var(--bg-dark);
             background-image:
                 radial-gradient(circle at 15% 20%, rgba(212, 175, 55, 0.16) 0%, transparent 45%),
@@ -53,7 +52,7 @@
             border: 2px solid var(--gold);
             padding: 35px 25px;
             border-radius: 24px;
-            background: rgba(15, 20, 30, 0.9);
+            background: rgba(15, 20, 30, 0.92);
             box-shadow: 0 0 40px rgba(212, 175, 55, 0.25);
             max-width: 420px;
             width: 100%;
@@ -68,8 +67,8 @@
             pointer-events: none;
         }
         .names-english {
-            font-family: 'Great Vibes', Georgia, cursive;
-            font-size: 3.3rem;
+            font-family: Georgia, cursive;
+            font-size: 2.7rem;
             color: var(--gold);
             text-shadow: 0 2px 15px rgba(212, 175, 55, 0.4);
             margin: 12px 0;
@@ -83,7 +82,6 @@
             padding: 14px 36px;
             font-size: 1.1rem;
             font-weight: 700;
-            font-family: 'Noto Kufi Arabic', Tahoma, sans-serif;
             border-radius: 50px;
             cursor: pointer;
             box-shadow: 0 4px 20px rgba(212, 175, 55, 0.4);
@@ -114,7 +112,6 @@
             color: var(--gold-light);
             padding: 8px 20px;
             border-radius: 50px;
-            font-family: 'Noto Kufi Arabic', Tahoma, sans-serif;
             font-size: 0.9rem;
             cursor: pointer;
         }
@@ -124,8 +121,8 @@
             margin-bottom: 10px;
         }
         .couple-title {
-            font-family: 'Playfair Display', Georgia, serif;
-            font-size: 2.5rem;
+            font-family: Georgia, serif;
+            font-size: 2.3rem;
             font-weight: 700;
             color: var(--gold);
             margin: 8px 0 18px;
@@ -227,36 +224,6 @@
             font-weight: 600;
             color: var(--text-light);
         }
-        .feature-img-box {
-            margin-top: 14px;
-            border-radius: 14px;
-            overflow: hidden;
-            border: 1px solid rgba(212, 175, 55, 0.35);
-        }
-        .feature-img-box img {
-            width: 100%;
-            height: auto;
-            display: block;
-        }
-        .album-showcase {
-            background: rgba(212, 175, 55, 0.06);
-            border: 1px solid rgba(212, 175, 55, 0.35);
-            border-radius: 20px;
-            padding: 18px;
-            margin-top: 22px;
-            text-align: center;
-        }
-        .album-showcase h3 {
-            color: var(--gold);
-            font-size: 1.1rem;
-            margin-bottom: 12px;
-        }
-        .album-showcase img {
-            width: 100%;
-            max-width: 360px;
-            border-radius: 16px;
-            border: 1.5px solid rgba(212, 175, 55, 0.5);
-        }
         .map-btn {
             display: block;
             text-align: center;
@@ -270,41 +237,55 @@
             font-size: 0.9rem;
             font-weight: 600;
         }
+        .promo-box {
+            background: rgba(212, 175, 55, 0.07);
+            border: 1px solid rgba(212, 175, 55, 0.35);
+            border-radius: 20px;
+            padding: 20px 16px;
+            margin-top: 22px;
+            text-align: center;
+        }
+        .promo-text {
+            color: var(--gold-light);
+            font-size: 0.98rem;
+            font-weight: 600;
+            margin-bottom: 14px;
+        }
         .phones-container {
             display: flex;
             flex-wrap: wrap;
             gap: 10px;
             justify-content: center;
-            margin-top: 12px;
+            margin-top: 10px;
         }
         .phone-link {
-            background: rgba(212, 175, 55, 0.12);
-            border: 1px solid rgba(212, 175, 55, 0.4);
+            background: rgba(212, 175, 55, 0.15);
+            border: 1px solid var(--gold);
             color: var(--gold-light);
             text-decoration: none;
-            padding: 8px 16px;
+            padding: 9px 18px;
             border-radius: 12px;
             font-size: 0.95rem;
-            font-weight: 600;
+            font-weight: 700;
             direction: ltr;
         }
         .footer {
-            margin-top: 30px;
-            padding-top: 20px;
+            margin-top: 28px;
+            padding-top: 18px;
             border-top: 1px solid rgba(212, 175, 55, 0.25);
-            font-size: 0.85rem;
+            font-size: 0.88rem;
             color: var(--text-muted);
         }
         .designer-credit {
-            margin-top: 10px;
+            margin-top: 12px;
             display: inline-block;
             background: rgba(212, 175, 55, 0.15);
-            border: 1px solid rgba(212, 175, 55, 0.35);
-            padding: 6px 18px;
+            border: 1px solid rgba(212, 175, 55, 0.4);
+            padding: 8px 20px;
             border-radius: 50px;
             color: var(--gold-light);
-            font-size: 0.85rem;
-            font-weight: 600;
+            font-size: 0.9rem;
+            font-weight: 700;
         }
     </style>
 </head>
@@ -317,3 +298,23 @@
     <div id="intro-screen">
         <div class="intro-frame">
             <p style="color: var(--gold-light); font-size: 1rem;">بانگهێشتا هەڤژینیێ</p>
+            <h1 class="names-english">Rahman &amp; Soraya</h1>
+            <p style="color: var(--text-muted); font-size: 0.95rem;">ب خێرهاتن بۆ شاهیا هەڤژینیا مە</p>
+            <button class="open-btn" onclick="openCard()">ڤەکرنا بانگهێشتێ 💌</button>
+        </div>
+    </div>
+
+    <div class="container" id="main-container">
+        <div class="main-card">
+            <div class="music-bar">
+                <button class="music-btn" id="music-btn" onclick="toggleMusic()">🔊 راگرتنا موزیکێ</button>
+            </div>
+
+            <p class="bismillah">ب ناڤێ خودایێ مەزن و دلۆڤان</p>
+            <h1 class="couple-title">Rahman &amp; Soraya</h1>
+
+            <div class="couple-photo-wrapper">
+                <img src="couple.jpg" alt="Rahman & Soraya">
+            </div>
+
+            <p class="welcome-text">
