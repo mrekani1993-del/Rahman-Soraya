@@ -4,8 +4,9 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>داخوازناما شەهیانا رەحمان و سورەیا</title>
-    <link href="https://googleapis.com" rel="stylesheet">
     <style>
+        @import url('https://googleapis.com');
+
         * {
             box-sizing: border-box;
             margin: 0;
@@ -13,167 +14,195 @@
         }
         body {
             font-family: 'Noto Naskh Arabic', Tahoma, sans-serif;
-            background: linear-gradient(135deg, #092c27 0%, #104941 100%);
-            color: #fdfbf7;
+            background: radial-gradient(circle at top, #4a0e17 0%, #1f0408 100%);
+            color: #fffaf0;
             padding: 20px 12px;
             min-height: 100vh;
             display: flex;
             justify-content: center;
         }
-        .card-container {
+        .card {
             width: 100%;
             max-width: 500px;
-            background: rgba(11, 46, 41, 0.95);
-            border: 2px solid #d4af37;
-            border-radius: 20px;
-            padding: 25px 18px;
-            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.6), inset 0 0 15px rgba(212, 175, 55, 0.2);
+            background: linear-gradient(180deg, rgba(61, 10, 18, 0.96) 0%, rgba(33, 5, 10, 0.98) 100%);
+            border: 2px solid #e5c158;
+            border-radius: 24px;
+            padding: 28px 18px;
+            box-shadow: 0 20px 45px rgba(0, 0, 0, 0.75), inset 0 0 20px rgba(229, 193, 88, 0.25);
             text-align: center;
+            position: relative;
+        }
+        .top-ornament {
+            color: #e5c158;
+            font-size: 1.5rem;
+            letter-spacing: 6px;
+            margin-bottom: 8px;
         }
         .bismillah {
-            color: #f3e5ab;
-            font-size: 1.1rem;
-            margin-bottom: 15px;
-            letter-spacing: 0.5px;
+            color: #f7e39c;
+            font-size: 1.15rem;
+            margin-bottom: 16px;
         }
-        .invite-intro {
+        .intro-text {
             font-size: 1.05rem;
-            color: #e0e0e0;
-            line-height: 1.7;
-            margin-bottom: 20px;
+            color: #f0e6d6;
+            line-height: 1.8;
+            margin-bottom: 18px;
         }
-        .couple-names {
-            font-size: 2.3rem;
+        .names-box {
+            margin: 18px 0;
+            padding: 18px 10px;
+            background: rgba(229, 193, 88, 0.08);
+            border-top: 1.5px solid #e5c158;
+            border-bottom: 1.5px solid #e5c158;
+            border-radius: 12px;
+        }
+        .names {
+            font-size: 2.4rem;
             font-weight: 700;
-            color: #d4af37;
-            margin: 15px 0;
-            text-shadow: 0 2px 10px rgba(212, 175, 55, 0.4);
-            border-top: 1px solid rgba(212, 175, 55, 0.4);
-            border-bottom: 1px solid rgba(212, 175, 55, 0.4);
-            padding: 15px 0;
+            color: #ffd700;
+            text-shadow: 0 3px 12px rgba(255, 215, 0, 0.35);
         }
-        .couple-names span {
-            font-size: 1.6rem;
+        .names span {
+            font-size: 1.5rem;
             color: #fff;
             margin: 0 8px;
         }
-        .details-box {
-            background: rgba(255, 255, 255, 0.06);
-            border: 1px solid rgba(212, 175, 55, 0.35);
+        .info-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin: 22px 0;
+        }
+        .info-card {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(229, 193, 88, 0.35);
             border-radius: 14px;
-            padding: 16px;
-            margin: 20px 0;
-            text-align: center;
-        }
-        .detail-item {
-            margin: 10px 0;
+            padding: 12px 15px;
             font-size: 1.1rem;
-            line-height: 1.6;
         }
-        .detail-label {
-            color: #d4af37;
+        .info-card strong {
+            color: #ffd700;
+        }
+        .artist-box {
+            background: linear-gradient(90deg, #b8860b, #ffd700, #b8860b);
+            color: #2b060c;
             font-weight: 700;
+            padding: 12px 16px;
+            border-radius: 14px;
+            margin-top: 6px;
+            font-size: 1.08rem;
+            box-shadow: 0 4px 15px rgba(255, 215, 0, 0.3);
         }
-        .artist-badge {
-            display: inline-block;
-            background: linear-gradient(45deg, #b8860b, #d4af37);
-            color: #092c27;
+        .section-divider {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 28px 0 18px 0;
+            color: #ffd700;
+            font-size: 1.35rem;
             font-weight: 700;
-            padding: 8px 18px;
-            border-radius: 25px;
-            margin-top: 10px;
-            font-size: 1.05rem;
+            gap: 10px;
         }
-        .divider {
-            height: 2px;
-            background: linear-gradient(90deg, transparent, #d4af37, transparent);
-            margin: 28px 0 20px 0;
+        .section-divider::before,
+        .section-divider::after {
+            content: "";
+            flex: 1;
+            height: 1.5px;
+            background: linear-gradient(90deg, transparent, #e5c158, transparent);
         }
-        .gallery-title {
-            color: #d4af37;
-            font-size: 1.4rem;
-            margin-bottom: 15px;
-            font-weight: 700;
-        }
-        .gallery-grid {
+        .photos-grid {
             display: grid;
             grid-template-columns: repeat(2, 1fr);
             gap: 12px;
         }
-        .gallery-card {
-            background: #07201c;
-            border: 1.5px solid #d4af37;
-            border-radius: 12px;
+        .photo-frame {
+            background: #170306;
+            border: 2px solid #e5c158;
+            border-radius: 14px;
             overflow: hidden;
-            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+            height: 175px;
+            position: relative;
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.5);
         }
-        .gallery-card img {
+        .photo-frame img {
             width: 100%;
-            height: 165px;
+            height: 100%;
             object-fit: cover;
             display: block;
-            transition: transform 0.3s ease;
         }
-        .gallery-card img:hover {
-            transform: scale(1.05);
-        }
-        .footer-note {
-            margin-top: 25px;
-            font-size: 1.05rem;
-            color: #f3e5ab;
+        .footer {
+            margin-top: 26px;
+            padding-top: 15px;
+            border-top: 1px dashed rgba(229, 193, 88, 0.4);
+            color: #f7e39c;
+            font-size: 1.08rem;
         }
     </style>
 </head>
 <body>
 
-<div class="card-container">
+<div class="card">
+    <div class="top-ornament">❖ ❖ ❖</div>
     <div class="bismillah">بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيمِ</div>
-    
-    <p class="invite-intro">
-        ب کەیفخۆشی و شانازی ڤە، داخوازیا هەوەیێن هێژا دکەین بۆ ئامادەبوون د ئاهەنگا شەهیانا هەردوو گەنجان دا:
+
+    <p class="intro-text">
+        ب کەیفخۆشی و رێزەکا بێ سنوور ڤە، داخوازیا هەوەیێن هێژا دکەین بۆ پشکداریکرن د ئاهەنگا شەهیانا هەردوو گەنجان دا:
     </p>
 
-    <div class="couple-names">
-        رەحمان <span>&amp;</span> سورەیا
+    <div class="names-box">
+        <div class="names">رەحمان <span>&amp;</span> سورەیا</div>
     </div>
 
-    <div class="details-box">
-        <div class="detail-item">
-            <span class="detail-label">📅 رێکەفت:</span> سێشەمب، ٢٩ / ١٢ / ٢٠٢٦
+    <div class="info-grid">
+        <div class="info-card">
+            <strong>📅 رێکەفت:</strong> سێشەمب، ٢٩ / ١٢ / ٢٠٢٦
         </div>
-        <div class="detail-item">
-            <span class="detail-label">⏰ دەمژمێر:</span> ٥:٠٠ ئێڤاری
+        <div class="info-card">
+            <strong>⏰ دەمژمێر:</strong> ٥:٠٠ ئێڤاری
         </div>
-        <div class="detail-item">
-            <span class="detail-label">📍 جهـ:</span> شێلادزێ - هۆلا نیو ستایل
+        <div class="info-card">
+            <strong>📍 جهـ:</strong> شێلادزێ - هۆلا نیو ستایل
         </div>
-        <div class="artist-badge">
+        <div class="artist-box">
             🎤 ب دەنگێ هونەرمەند: عەباس عاشق و گروپێ نیو ستایل
         </div>
     </div>
 
-    <div class="divider"></div>
+    <div class="section-divider">ئەلبووما وێنەیان</div>
 
-    <h3 class="gallery-title">📸 وێنە و ئەلبووم</h3>
-    <div class="gallery-grid">
-        <div class="gallery-card">
-            <img src="photo1.jpg" alt="وێنێ ١">
+    <div class="photos-grid">
+        <div class="photo-frame">
+            <img id="img1" src="photo1.jpg" alt="وێنێ ١" onerror="tryNextExt(this, 'photo1')">
         </div>
-        <div class="gallery-card">
-            <img src="photo2.jpg" alt="وێنێ ٢">
+        <div class="photo-frame">
+            <img id="img2" src="photo2.jpg" alt="وێنێ ٢" onerror="tryNextExt(this, 'photo2')">
         </div>
-        <div class="gallery-card">
-            <img src="photo3.jpg" alt="وێنێ ٣">
+        <div class="photo-frame">
+            <img id="img3" src="photo3.jpg" alt="وێنێ ٣" onerror="tryNextExt(this, 'photo3')">
         </div>
-        <div class="gallery-card">
-            <img src="photo4.jpg" alt="وێنێ ٤">
+        <div class="photo-frame">
+            <img id="img4" src="photo4.jpg" alt="وێنێ ٤" onerror="tryNextExt(this, 'photo4')">
         </div>
     </div>
 
-    <div class="footer-note">
-        هاتنا هەوە دێ بیتە ئەگەرێ زێدەبوونا کەیف و خۆشیا مە ✨
+    <div class="footer">
+        هاتنا هەوە دێ بیتە جهێ شانازی و کەیفخۆشیا مە ✨
     </div>
 </div>
+
+<script>
+    function tryNextExt(img, baseName) {
+        const exts = ['.jpeg', '.png', '.JPG', '.JPEG', '.PNG', '.webp'];
+        let attempt = parseInt(img.dataset.attempt || '0');
+        if (attempt < exts.length) {
+            img.dataset.attempt = attempt + 1;
+            img.src = baseName + exts[attempt];
+        } else {
+            img.parentElement.style.display = 'none';
+        }
+    }
+</script>
 
 </body>
 </html>
