@@ -14,27 +14,25 @@
 *{box-sizing:border-box;margin:0;padding:0}
 body{background:#0e1116;color:#f3f4f6;font-family:Tahoma,sans-serif;line-height:1.8;padding:15px 10px;display:flex;justify-content:center;min-height:100vh}
 
-/* دیزاینا زەرفێ نامێ (Envelope) */
-#env-screen{position:fixed;inset:0;background:radial-gradient(circle,#1c212b 0%,#090b0f 100%);z-index:9999;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:20px;transition:opacity .8s ease,visibility .8s}
-#env-screen.hide{opacity:0;visibility:hidden;pointer-events:none}
-.envelope{width:100%;max-width:340px;height:220px;background:linear-gradient(145deg,#1f2530,#12161d);border:2px solid #e5b84b;border-radius:16px;position:relative;box-shadow:0 20px 50px rgba(0,0,0,.9),0 0 25px rgba(229,184,75,.25);cursor:pointer;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding-bottom:22px;transition:transform .3s}
-.envelope:active{transform:scale(.96)}
-.env-flap{position:absolute;top:0;left:0;width:100%;height:125px;background:linear-gradient(180deg,#2a3240,#181d26);clip-path:polygon(0 0,100% 0,50% 100%);border-bottom:2px solid #e5b84b;transform-origin:top;transition:transform .7s ease;z-index:2}
-.envelope.open .env-flap{transform:rotateX(180deg)}
-.wax-seal{position:absolute;top:85px;width:64px;height:64px;background:radial-gradient(circle,#f7d06b,#b8860b);border:3px solid #fff3c4;border-radius:50%;z-index:3;display:flex;align-items:center;justify-content:center;font-size:1.6rem;box-shadow:0 6px 18px rgba(0,0,0,.7);animation:pulse 1.8s infinite}
-@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.08)}}
-.env-names{font-family:Georgia,serif;color:#f7d06b;font-size:1.35rem;font-weight:700;z-index:1;margin-bottom:4px}
-.env-sub{color:#d1d5db;font-size:.85rem;z-index:1}
-.tap-hint{color:#f7d06b;font-size:1rem;font-weight:700;margin-top:24px;animation:fade 1.5s infinite}
-@keyframes fade{0%,100%{opacity:1}50%{opacity:.4}}
+/* دیزاینا کارتێ دەستپێکێ وەکی وێنەی */
+#cover-screen{position:fixed;inset:0;background:#061a14;z-index:9999;display:flex;align-items:center;justify-content:center;padding:18px;transition:opacity .7s ease,visibility .7s}
+#cover-screen.hide{opacity:0;visibility:hidden;pointer-events:none}
+.cover-card{width:100%;max-width:390px;background:linear-gradient(180deg,#0a2920 0%,#061a14 100%);border:2px solid #d4af37;border-radius:28px;padding:42px 18px;text-align:center;box-shadow:0 20px 50px rgba(0,0,0,.85);transition:transform .5s ease}
+#cover-screen.hide .cover-card{transform:scale(1.06)}
+.cover-badge{display:inline-block;border:1px solid rgba(212,175,55,.55);color:#e5c158;padding:6px 22px;border-radius:30px;font-size:.9rem;margin-bottom:24px;background:rgba(212,175,55,.06)}
+.cover-ring{font-size:3rem;margin-bottom:18px;display:block}
+.cover-names{font-family:Georgia,serif;font-size:2.05rem;font-weight:700;color:#e5c158;white-space:nowrap;margin-bottom:18px;letter-spacing:.5px}
+.cover-date{color:#e5e7eb;font-size:1.05rem;letter-spacing:3px;margin-bottom:32px;direction:ltr}
+.open-btn{background:linear-gradient(135deg,#e5c158,#c59b27);color:#061a14;border:none;padding:14px 44px;border-radius:35px;font-size:1.1rem;font-weight:700;cursor:pointer;box-shadow:0 8px 25px rgba(212,175,55,.35);transition:transform .2s}
+.open-btn:active{transform:scale(.95)}
 
-/* دیزاینا داخوازنامێ */
-.card{width:100%;max-width:480px;background:#151921;border:1.5px solid #e5b84b;border-radius:24px;padding:25px 16px;text-align:center;box-shadow:0 15px 40px rgba(0,0,0,.7);display:none;animation:showCard .9s ease forwards}
-@keyframes showCard{from{opacity:0;transform:translateY(25px)}to{opacity:1;transform:translateY(0)}}
+/* دیزاینا ناڤەرۆکا داخوازنامێ */
+.card{width:100%;max-width:480px;background:#151921;border:1.5px solid #e5b84b;border-radius:24px;padding:25px 16px;text-align:center;box-shadow:0 15px 40px rgba(0,0,0,.7);display:none;animation:showCard .8s ease forwards}
+@keyframes showCard{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
 .music-btn{background:rgba(229,184,75,.15);border:1.5px solid #e5b84b;color:#f7d06b;padding:8px 20px;border-radius:30px;font-size:.9rem;font-weight:700;cursor:pointer;margin-bottom:18px}
 .bismillah{font-size:1.05rem;color:#f7d06b;margin-bottom:8px}
 .ring{font-size:2.2rem;margin:6px 0}
-.title{font-family:Georgia,serif;font-size:2.4rem;font-weight:700;color:#e5b84b;line-height:1.25;margin-bottom:14px}
+.title{font-family:Georgia,serif;font-size:2.05rem;font-weight:700;color:#e5b84b;white-space:nowrap;margin-bottom:14px}
 .couple-img{width:100%;max-height:280px;object-fit:cover;border-radius:16px;border:2px solid #e5b84b;margin-bottom:16px}
 .msg{font-size:.95rem;color:#e5e7eb;margin-bottom:20px}
 .heading{color:#f7d06b;font-size:1.1rem;font-weight:700;margin:20px 0 12px}
@@ -63,21 +61,21 @@ body{background:#0e1116;color:#f3f4f6;font-family:Tahoma,sans-serif;line-height:
 
 <audio id="aud" loop><source src="song.mp3" type="audio/mpeg"></audio>
 
-<div id="env-screen" onclick="openEnvelope()">
-<div class="envelope" id="envBox">
-<div class="env-flap"></div>
-<div class="wax-seal">💍</div>
-<div class="env-names">Rahman &amp; Soraya</div>
-<div class="env-sub">بانگهێشتا ئاهەنگا هەڤژینیێ</div>
+<div id="cover-screen">
+<div class="cover-card">
+<div class="cover-badge">بانگهێشتا هەڤژینیێ</div>
+<span class="cover-ring">💍</span>
+<div class="cover-names">Rahman &amp; Soraya</div>
+<div class="cover-date">2026 • 12 • 29</div>
+<button class="open-btn" onclick="openCard()">✨ کارتێ ڤەکە</button>
 </div>
-<div class="tap-hint">👆 دەستێ خۆ ل سەر زەرفی بدە بۆ ڤەکرنێ</div>
 </div>
 
 <div class="card" id="mainCard">
 <button class="music-btn" id="mBtn" onclick="playAud()">⏸ راوەستاندنا سترانێ</button>
 <div class="bismillah">ب ناڤێ خودایێ مەزن و دلوڤان</div>
 <div class="ring">💍</div>
-<h1 class="title">Rahman &amp;<br>Soraya</h1>
+<h1 class="title">Rahman &amp; Soraya</h1>
 <img class="couple-img" src="couple.jpg" alt="Rahman & Soraya">
 <p class="msg">ب خێرهاتنا هەوە دکەین بۆ ئاهەنگا مە یا هەڤژینیێ، هاتنا هەوە دێ بیتە جهێ خۆشحالی و شانازیا مە</p>
 <div class="heading">⏳ کاتێ مای بۆ ئاهەنگێ</div>
@@ -124,13 +122,10 @@ function run(){var n=new Date().getTime(),x=end-n;if(x>0){document.getElementByI
 run();setInterval(run,1e3);
 
 var a=document.getElementById("aud"),b=document.getElementById("mBtn");
-function openEnvelope(){
-document.getElementById("envBox").classList.add("open");
+function openCard(){
 a.play().catch(function(){});
-setTimeout(function(){
-document.getElementById("env-screen").classList.add("hide");
+document.getElementById("cover-screen").classList.add("hide");
 document.getElementById("mainCard").style.display="block";
-},650);
 }
 function playAud(){if(a.paused){a.play();b.innerText="⏸ راوەستاندنا سترانێ"}else{a.pause();b.innerText="🎵 دەستپێکرنا سترانێ"}}
 </script>
