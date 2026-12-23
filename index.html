@@ -9,14 +9,14 @@
     <link href="https://googleapis.com" rel="stylesheet">
     <style>
         :root {
-            --bg-dark: #0e0b08;
-            --card-dark: #17120c;
-            --gold-1: #bf953f;
-            --gold-2: #fcf6ba;
-            --gold-3: #b38728;
-            --gold-4: #fbf5b7;
-            --gold-5: #aa771c;
-            --text-cream: #f7f1e3;
+            --ivory-bg: #fdfbf7;
+            --card-white: #ffffff;
+            --gold-dark: #996515;
+            --gold-main: #c59b27;
+            --gold-light: #e8cf7d;
+            --gold-soft: #f5ebd1;
+            --text-charcoal: #2c261f;
+            --text-muted: #665c4e;
         }
 
         * {
@@ -26,301 +26,246 @@
         }
 
         body {
-            background-color: var(--bg-dark);
-            background-image: radial-gradient(circle at top, #261d11 0%, #0e0b08 75%);
-            color: var(--text-cream);
+            background-color: var(--ivory-bg);
+            background-image: linear-gradient(135deg, #fdfbf7 0%, #f7f1e3 100%);
+            color: var(--text-charcoal);
             font-family: 'Noto Kufi Arabic', sans-serif;
-            overflow-x: hidden;
             line-height: 1.8;
+            overflow-x: hidden;
         }
 
-        /* فۆنت و ڕەنگێ زێڕینێ بریقدار بۆ ناڤان */
-        .gold-names {
-            font-family: 'Cinzel Decorative', 'Great Vibes', cursive;
-            font-weight: 900;
-            background: linear-gradient(to right, var(--gold-1), var(--gold-2), var(--gold-3), var(--gold-4), var(--gold-5));
-            -webkit-background-clip: text;
-            background-clip: text;
-            color: transparent;
-            text-shadow: 0px 4px 18px rgba(212, 175, 55, 0.35);
-            letter-spacing: 2px;
-        }
-
-        /* پەردا دەستپێکێ */
-        #welcome-screen {
-            position: fixed;
-            inset: 0;
-            background: radial-gradient(circle, #21180d 0%, #090705 100%);
-            z-index: 9999;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            text-align: center;
-            padding: 20px;
-            transition: opacity 0.8s ease, visibility 0.8s ease;
-        }
-
-        #welcome-screen.hidden {
-            opacity: 0;
-            visibility: hidden;
-        }
-
-        .welcome-box {
-            border: 2px solid var(--gold-1);
-            padding: 45px 25px;
-            border-radius: 220px 220px 24px 24px;
-            max-width: 440px;
-            width: 100%;
-            background: rgba(23, 18, 12, 0.85);
-            box-shadow: 0 0 40px rgba(191, 149, 63, 0.25), inset 0 0 20px rgba(191, 149, 63, 0.15);
-        }
-
-        .welcome-names {
-            font-size: 2.5rem;
-            margin: 18px 0;
-            line-height: 1.3;
-        }
-
-        .open-btn {
-            margin-top: 25px;
-            background: linear-gradient(45deg, var(--gold-1), var(--gold-2), var(--gold-3));
-            color: #140f08;
-            border: none;
-            padding: 14px 38px;
-            font-size: 1.1rem;
-            font-weight: 700;
-            font-family: 'Noto Kufi Arabic', sans-serif;
-            border-radius: 50px;
-            cursor: pointer;
-            box-shadow: 0 8px 25px rgba(191, 149, 63, 0.45);
-            transition: transform 0.3s ease;
-        }
-
-        .open-btn:hover {
-            transform: scale(1.06);
-        }
-
-        /* دوگما موزیکێ */
-        .music-control {
+        .music-btn {
             position: fixed;
             top: 16px;
             left: 16px;
             z-index: 1000;
-            background: rgba(23, 18, 12, 0.9);
-            color: var(--gold-2);
-            border: 1.5px solid var(--gold-1);
-            padding: 8px 16px;
+            background: linear-gradient(135deg, var(--gold-dark), var(--gold-main));
+            color: #ffffff;
+            border: 1.5px solid var(--gold-light);
+            padding: 8px 18px;
             border-radius: 30px;
             font-family: 'Noto Kufi Arabic', sans-serif;
             font-size: 0.85rem;
+            font-weight: 600;
             cursor: pointer;
-            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.5);
+            box-shadow: 0 4px 15px rgba(153, 101, 21, 0.3);
         }
 
-        /* ناڤەرۆکێ سەرەکی */
-        .container {
+        .wrapper {
             max-width: 740px;
-            margin: 25px auto;
+            margin: 24px auto;
             padding: 14px;
         }
 
-        .golden-card {
-            background: var(--card-dark);
-            border: 2px solid var(--gold-1);
-            border-radius: 30px;
-            padding: 38px 20px;
-            box-shadow: 0 0 45px rgba(191, 149, 63, 0.18), inset 0 0 25px rgba(191, 149, 63, 0.08);
+        .invitation-sheet {
+            background: var(--card-white);
+            border: 2px solid var(--gold-main);
+            border-radius: 26px;
+            padding: 40px 22px;
+            box-shadow: 0 18px 45px rgba(153, 101, 21, 0.12);
             text-align: center;
             position: relative;
         }
 
+        .invitation-sheet::before {
+            content: "";
+            position: absolute;
+            inset: 8px;
+            border: 1px solid var(--gold-light);
+            border-radius: 20px;
+            pointer-events: none;
+        }
+
         .bismillah {
             font-family: 'Amiri', serif;
-            font-size: 1.6rem;
-            color: var(--gold-2);
+            font-size: 1.55rem;
+            color: var(--gold-dark);
+            margin-bottom: 10px;
+        }
+
+        .sub-title {
+            font-size: 0.95rem;
+            color: var(--text-muted);
+            letter-spacing: 1px;
             margin-bottom: 8px;
         }
 
-        .main-names {
-            font-size: 2.8rem;
-            margin: 10px 0 25px;
-            line-height: 1.3;
+        .couple-names {
+            font-family: 'Cinzel', 'Playfair Display', serif;
+            font-weight: 800;
+            font-size: 2.6rem;
+            background: linear-gradient(135deg, var(--gold-dark) 0%, var(--gold-main) 50%, var(--gold-dark) 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            letter-spacing: 3px;
+            margin: 10px 0 24px;
+            text-transform: uppercase;
         }
 
-        .amp {
-            font-family: 'Great Vibes', cursive;
-            font-size: 3.4rem;
-            display: inline-block;
-            margin: 0 6px;
+        .couple-names span {
+            font-family: 'Playfair Display', serif;
+            font-style: italic;
+            font-weight: 600;
+            margin: 0 8px;
         }
 
-        /* چوارچۆڤەیێ وێنەیێ بیک و زاڤای */
-        .couple-arch {
+        .hero-frame {
             max-width: 390px;
             margin: 0 auto 28px;
             padding: 8px;
-            background: linear-gradient(135deg, var(--gold-1), var(--gold-2), var(--gold-5));
-            border-radius: 210px 210px 22px 22px;
-            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.7), 0 0 25px rgba(191, 149, 63, 0.3);
+            background: linear-gradient(135deg, var(--gold-dark), var(--gold-light), var(--gold-main));
+            border-radius: 22px;
+            box-shadow: 0 14px 32px rgba(153, 101, 21, 0.22);
         }
 
-        .couple-arch img {
+        .hero-frame img {
             width: 100%;
             height: 450px;
             object-fit: cover;
-            border-radius: 202px 202px 16px 16px;
+            border-radius: 16px;
             display: block;
         }
 
-        .invite-text {
+        .invite-message {
             font-size: 1.05rem;
-            color: #e8dec8;
+            color: var(--text-charcoal);
             max-width: 540px;
             margin: 0 auto 32px;
         }
 
-        /* ژمێریارێ دەمی */
-        .countdown-box {
-            background: linear-gradient(145deg, #1f1810, #120e09);
-            border: 1.5px solid var(--gold-1);
-            border-radius: 22px;
+        .countdown-panel {
+            background: linear-gradient(135deg, #fbf6ea, #f3e7c8);
+            border: 1.5px solid var(--gold-main);
+            border-radius: 20px;
             padding: 22px 14px;
-            margin-bottom: 38px;
-            box-shadow: inset 0 0 18px rgba(191, 149, 63, 0.12);
+            margin-bottom: 36px;
         }
 
-        .countdown-title {
-            color: var(--gold-2);
-            font-size: 1.05rem;
-            margin-bottom: 15px;
+        .countdown-label {
+            color: var(--gold-dark);
             font-weight: 700;
+            font-size: 1.05rem;
+            margin-bottom: 14px;
         }
 
-        .timer-grid {
+        .timer-row {
             display: grid;
             grid-template-columns: repeat(4, 1fr);
             gap: 10px;
         }
 
-        .time-unit {
-            background: rgba(191, 149, 63, 0.08);
-            border: 1px solid rgba(191, 149, 63, 0.45);
+        .timer-box {
+            background: #ffffff;
+            border: 1px solid var(--gold-light);
             border-radius: 14px;
             padding: 10px 4px;
+            box-shadow: 0 4px 10px rgba(153, 101, 21, 0.08);
         }
 
-        .time-unit span {
+        .timer-box span {
             display: block;
             font-size: 1.65rem;
             font-weight: 700;
-            color: var(--gold-2);
+            color: var(--gold-dark);
         }
 
-        .time-unit small {
+        .timer-box small {
             font-size: 0.8rem;
-            color: #d6c8ab;
+            color: var(--text-muted);
         }
 
-        /* گەلەریا هەمی وێنەیان */
-        .section-heading {
+        .section-title {
             font-size: 1.35rem;
-            color: var(--gold-2);
-            margin: 28px 0 20px;
+            color: var(--gold-dark);
+            margin: 26px 0 20px;
             display: inline-block;
-            padding: 4px 22px 8px;
-            border-bottom: 2px solid var(--gold-1);
+            padding: 0 18px 8px;
+            border-bottom: 2px solid var(--gold-main);
         }
 
-        .gallery-grid {
+        .photos-grid {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
             gap: 18px;
-            margin-bottom: 38px;
+            margin-bottom: 36px;
         }
 
-        .gallery-item {
-            background: #1c160f;
-            border: 1.5px solid var(--gold-1);
+        .photo-card {
+            background: var(--ivory-bg);
+            border: 1.5px solid var(--gold-main);
             border-radius: 18px;
             overflow: hidden;
-            box-shadow: 0 8px 22px rgba(0, 0, 0, 0.6);
-            transition: transform 0.3s ease;
+            box-shadow: 0 8px 20px rgba(153, 101, 21, 0.1);
         }
 
-        .gallery-item:hover {
-            transform: translateY(-5px);
-        }
-
-        .gallery-item img {
+        .photo-card img {
             width: 100%;
             height: 220px;
             object-fit: cover;
             display: block;
         }
 
-        .gallery-caption {
+        .photo-title {
             padding: 12px;
             font-size: 0.95rem;
             font-weight: 700;
-            color: var(--gold-2);
-            background: #140f0a;
-            border-top: 1px solid rgba(191, 149, 63, 0.35);
+            color: var(--gold-dark);
+            background: #ffffff;
+            border-top: 1px solid var(--gold-soft);
         }
 
-        /* زانیاریێن شەهیانێ */
-        .details-grid {
+        .info-grid {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
             gap: 16px;
             margin-bottom: 32px;
         }
 
-        .detail-card {
-            background: rgba(255, 255, 255, 0.03);
-            border: 1px solid rgba(191, 149, 63, 0.45);
+        .info-box {
+            background: var(--ivory-bg);
+            border: 1px solid var(--gold-light);
             border-radius: 18px;
             padding: 18px;
         }
 
-        .detail-card h4 {
-            color: var(--gold-2);
+        .info-box h4 {
+            color: var(--gold-dark);
             margin: 6px 0;
             font-size: 1.05rem;
         }
 
-        .detail-card p {
-            color: #e8dec8;
+        .info-box p {
+            color: var(--text-charcoal);
             font-size: 0.95rem;
         }
 
-        .map-btn {
+        .map-link {
             display: inline-block;
             margin-top: 12px;
-            background: linear-gradient(45deg, var(--gold-1), var(--gold-2));
-            color: #140f08;
-            font-weight: 700;
+            background: linear-gradient(135deg, var(--gold-dark), var(--gold-main));
+            color: #ffffff;
+            font-weight: 600;
             text-decoration: none;
             padding: 8px 20px;
             border-radius: 25px;
             font-size: 0.85rem;
         }
 
-        /* بەشێ وێنەگریێ */
-        .studio-box {
-            background: linear-gradient(145deg, #211910, #140f09);
-            border: 1.5px solid var(--gold-1);
+        .studio-panel {
+            background: linear-gradient(135deg, #fbf6ea, #f3e7c8);
+            border: 1.5px solid var(--gold-main);
             border-radius: 20px;
             padding: 24px 16px;
-            margin-top: 20px;
+            margin-top: 18px;
         }
 
-        .studio-box h4 {
-            color: var(--gold-2);
+        .studio-panel h4 {
+            color: var(--gold-dark);
             font-size: 1.1rem;
         }
 
-        .phone-links {
+        .call-buttons {
             display: flex;
             justify-content: center;
             gap: 12px;
@@ -328,15 +273,156 @@
             margin-top: 14px;
         }
 
-        .phone-links a {
-            background: linear-gradient(45deg, var(--gold-1), var(--gold-3));
-            color: #fff;
-            font-weight: 700;
+        .call-buttons a {
+            background: var(--gold-dark);
+            color: #ffffff;
+            font-weight: 600;
             text-decoration: none;
             padding: 9px 18px;
             border-radius: 25px;
             font-size: 0.92rem;
             direction: ltr;
-            border: 1px solid var(--gold-2);
         }
 
+        footer {
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 1px dashed var(--gold-main);
+            font-size: 0.9rem;
+            color: var(--text-muted);
+        }
+
+        @media (max-width: 480px) {
+            .couple-names { font-size: 1.85rem; letter-spacing: 2px; }
+            .hero-frame img { height: 380px; }
+        }
+    </style>
+</head>
+<body>
+
+    <audio id="bg-music" loop>
+        <source src="song.mp3" type="audio/mpeg">
+    </audio>
+    <button id="music-btn" class="music-btn" onclick="toggleMusic()">🔊 موزیک</button>
+
+    <div class="wrapper">
+        <div class="invitation-sheet">
+            <p class="bismillah">ب ناڤێ خودایێ مەزن و دلۆڤان</p>
+            <p class="sub-title">بانگهێشتا هەڤژینیێ</p>
+            <h1 class="couple-names">Rahman <span>&</span> Soraya</h1>
+
+            <div class="hero-frame">
+                <img src="couple.jpg" alt="Rahman & Soraya">
+            </div>
+
+            <p class="invite-message">
+                ب دلەکێ پڕی خۆشی ڤە داخواز ژ هەوە دکەین بەشداری ئاهەنگا هەڤژینیا مە ببن؛ هاتنا هەوە دێ مە گەلەک کەیفخۆش کەت.
+            </p>
+
+            <div class="countdown-panel">
+                <p class="countdown-label">دەمێ مای بۆ دەستپێکرنا شەهیانێ</p>
+                <div class="timer-row">
+                    <div class="timer-box"><span id="days">00</span><small>ڕۆژ</small></div>
+                    <div class="timer-box"><span id="hours">00</span><small>دەمژمێر</small></div>
+                    <div class="timer-box"><span id="minutes">00</span><small>خولەک</small></div>
+                    <div class="timer-box"><span id="seconds">00</span><small>چرکە</small></div>
+                </div>
+            </div>
+
+            <h3 class="section-title">وێنە و بیرەوەریێن شەهیانێ</h3>
+            <div class="photos-grid">
+                <div class="photo-card">
+                    <img src="file_00000000e6f49210a1f2d6dd3433b558.png" alt="هۆلا نیو ستایل">
+                    <div class="photo-title">هۆلا نیو ستایل</div>
+                </div>
+                <div class="photo-card">
+                    <img src="file_00000000fb092109b5dfe03722eaec3.png" alt="ئەلبووما بیک و زاڤای">
+                    <div class="photo-title">ئەلبووما بیک و زاڤای</div>
+                </div>
+                <div class="photo-card">
+                    <img src="file_00000000ae5c91f4a37ee9266aa5c0ec.png" alt="New Style Group">
+                    <div class="photo-title">New Style Group</div>
+                </div>
+            </div>
+
+            <h3 class="section-title">زانیاریێن شەهیانێ</h3>
+            <div class="info-grid">
+                <div class="info-box">
+                    <div style="font-size: 1.5rem;">📅</div>
+                    <h4>ڕۆژ و ڕێکەفت</h4>
+                    <p>سێشەمبی — ٢٠٢٦/١٢/٢٩</p>
+                </div>
+                <div class="info-box">
+                    <div style="font-size: 1.5rem;">⏰</div>
+                    <h4>دەمژمێر</h4>
+                    <p>٥:٠٠ ئێڤاری</p>
+                </div>
+                <div class="info-box">
+                    <div style="font-size: 1.5rem;">📍</div>
+                    <h4>جهێ شەهیانێ</h4>
+                    <p>هۆلا نیو ستایل - شێلادزێ</p>
+                    <a class="map-link" href="https://google.com" target="_blank">دیتنا جهی ل سەر نەخشێ 📍</a>
+                </div>
+                <div class="info-box">
+                    <div style="font-size: 1.5rem;">🎤</div>
+                    <h4>هونەرمەند</h4>
+                    <p>عباس عاشق و محمد عباس</p>
+                </div>
+            </div>
+
+            <div class="studio-panel">
+                <h4>📸 وێنەگر: نیو ستایل گروپ</h4>
+                <p style="font-size: 0.9rem; margin-top: 5px;">بۆ وێنە و ڤیدیۆیێن هەمی ئاهەنگ و شەهیانان ب جوانترین ستایل</p>
+                <div class="call-buttons">
+                    <a href="tel:07504581138">📞 0750 458 1138</a>
+                    <a href="tel:07514581138">📞 0751 458 1138</a>
+                </div>
+            </div>
+
+            <footer>
+                <p>هاتنا هەوە ئاهەنگا مە خۆشتر دکەت ✨</p>
+                <p style="margin-top: 6px; font-weight: 700; color: #996515;">🎨 دیزاین و وێنەگر: محمد هورەی</p>
+            </footer>
+        </div>
+    </div>
+
+    <script>
+        const music = document.getElementById("bg-music");
+        const musicBtn = document.getElementById("music-btn");
+        let isPlaying = false;
+
+        function toggleMusic() {
+            if (isPlaying) {
+                music.pause();
+                musicBtn.innerHTML = "🔇 موزیک";
+            } else {
+                music.play();
+                musicBtn.innerHTML = "🔊 موزیک";
+            }
+            isPlaying = !isPlaying;
+        }
+
+        document.body.addEventListener("click", function() {
+            if (!isPlaying) {
+                music.play().then(() => {
+                    isPlaying = true;
+                    musicBtn.innerHTML = "🔊 موزیک";
+                }).catch(() => {});
+            }
+        }, { once: true });
+
+        const weddingDate = new Date("December 29, 2026 17:00:00").getTime();
+        setInterval(function() {
+            const now = new Date().getTime();
+            const distance = weddingDate - now;
+
+            if (distance > 0) {
+                document.getElementById("days").innerText = Math.floor(distance / (1000 * 60 * 60 * 24));
+                document.getElementById("hours").innerText = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+                document.getElementById("minutes").innerText = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+                document.getElementById("seconds").innerText = Math.floor((distance % (1000 * 60)) / 1000);
+            }
+        }, 1000);
+    </script>
+</body>
+</html>
