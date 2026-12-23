@@ -3,206 +3,325 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>داخوازناما شەهیانا رەحمان و سورەیا</title>
+    <title>Rahman & Soraya - بانگهێشتا هەڤژینیێ</title>
+    <link rel="preconnect" href="https://googleapis.com">
+    <link rel="preconnect" href="https://gstatic.com" crossorigin>
+    <link href="https://googleapis.com" rel="stylesheet">
     <style>
-        @import url('https://googleapis.com');
+        :root {
+            --ivory-bg: #fdfbf7;
+            --card-white: #ffffff;
+            --gold-dark: #996515;
+            --gold-main: #c59b27;
+            --gold-light: #e8cf7d;
+            --gold-soft: #f7f0dc;
+            --text-charcoal: #2c261f;
+            --text-muted: #665c4e;
+        }
 
         * {
             box-sizing: border-box;
             margin: 0;
             padding: 0;
         }
+
         body {
-            font-family: 'Noto Naskh Arabic', Tahoma, sans-serif;
-            background: radial-gradient(circle at top, #4a0e17 0%, #1f0408 100%);
-            color: #fffaf0;
-            padding: 20px 12px;
-            min-height: 100vh;
-            display: flex;
-            justify-content: center;
+            background-color: var(--ivory-bg);
+            background-image: radial-gradient(#e8cf7d 0.6px, transparent 0.6px), radial-gradient(#e8cf7d 0.6px, #fdfbf7 0.6px);
+            background-size: 24px 24px;
+            background-position: 0 0, 12px 12px;
+            color: var(--text-charcoal);
+            font-family: 'Noto Kufi Arabic', sans-serif;
+            line-height: 1.8;
+            overflow-x: hidden;
         }
-        .card {
-            width: 100%;
-            max-width: 500px;
-            background: linear-gradient(180deg, rgba(61, 10, 18, 0.96) 0%, rgba(33, 5, 10, 0.98) 100%);
-            border: 2px solid #e5c158;
-            border-radius: 24px;
-            padding: 28px 18px;
-            box-shadow: 0 20px 45px rgba(0, 0, 0, 0.75), inset 0 0 20px rgba(229, 193, 88, 0.25);
+
+        .music-btn {
+            position: fixed;
+            top: 16px;
+            left: 16px;
+            z-index: 1000;
+            background: linear-gradient(135deg, var(--gold-dark), var(--gold-main));
+            color: #ffffff;
+            border: 1.5px solid var(--gold-light);
+            padding: 8px 18px;
+            border-radius: 30px;
+            font-family: 'Noto Kufi Arabic', sans-serif;
+            font-size: 0.85rem;
+            font-weight: 600;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(153, 101, 21, 0.35);
+            transition: transform 0.2s;
+        }
+
+        .music-btn:active {
+            transform: scale(0.95);
+        }
+
+        .wrapper {
+            max-width: 680px;
+            margin: 20px auto;
+            padding: 12px;
+        }
+
+        .invitation-sheet {
+            background: var(--card-white);
+            border: 2px solid var(--gold-main);
+            border-radius: 28px;
+            padding: 42px 20px;
+            box-shadow: 0 20px 50px rgba(153, 101, 21, 0.14);
             text-align: center;
             position: relative;
         }
-        .top-ornament {
-            color: #e5c158;
-            font-size: 1.5rem;
-            letter-spacing: 6px;
+
+        .invitation-sheet::before {
+            content: "";
+            position: absolute;
+            inset: 9px;
+            border: 1px solid var(--gold-light);
+            border-radius: 21px;
+            pointer-events: none;
+        }
+
+        .crown-icon {
+            font-size: 1.8rem;
+            color: var(--gold-main);
+            margin-bottom: 4px;
+        }
+
+        .bismillah {
+            font-family: 'Amiri', serif;
+            font-size: 1.65rem;
+            color: var(--gold-dark);
             margin-bottom: 8px;
         }
-        .bismillah {
-            color: #f7e39c;
-            font-size: 1.15rem;
-            margin-bottom: 16px;
+
+        .sub-title {
+            font-size: 0.95rem;
+            color: var(--text-muted);
+            font-weight: 600;
+            margin-bottom: 6px;
         }
-        .intro-text {
-            font-size: 1.05rem;
-            color: #f0e6d6;
-            line-height: 1.8;
-            margin-bottom: 18px;
+
+        .couple-names {
+            font-family: 'Cinzel', serif;
+            font-weight: 800;
+            font-size: 2.3rem;
+            background: linear-gradient(135deg, var(--gold-dark) 0%, var(--gold-main) 50%, var(--gold-dark) 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            letter-spacing: 2px;
+            margin: 8px 0 6px;
+            text-transform: uppercase;
         }
-        .names-box {
-            margin: 18px 0;
-            padding: 18px 10px;
-            background: rgba(229, 193, 88, 0.08);
-            border-top: 1.5px solid #e5c158;
-            border-bottom: 1.5px solid #e5c158;
-            border-radius: 12px;
-        }
-        .names {
-            font-size: 2.4rem;
+
+        .couple-names-ku {
+            font-size: 1.45rem;
             font-weight: 700;
-            color: #ffd700;
-            text-shadow: 0 3px 12px rgba(255, 215, 0, 0.35);
+            color: var(--gold-dark);
+            margin-bottom: 22px;
         }
-        .names span {
-            font-size: 1.5rem;
-            color: #fff;
-            margin: 0 8px;
-        }
-        .info-grid {
-            display: flex;
-            flex-direction: column;
-            gap: 12px;
-            margin: 22px 0;
-        }
-        .info-card {
-            background: rgba(255, 255, 255, 0.05);
-            border: 1px solid rgba(229, 193, 88, 0.35);
-            border-radius: 14px;
-            padding: 12px 15px;
-            font-size: 1.1rem;
-        }
-        .info-card strong {
-            color: #ffd700;
-        }
-        .artist-box {
-            background: linear-gradient(90deg, #b8860b, #ffd700, #b8860b);
-            color: #2b060c;
-            font-weight: 700;
-            padding: 12px 16px;
-            border-radius: 14px;
-            margin-top: 6px;
-            font-size: 1.08rem;
-            box-shadow: 0 4px 15px rgba(255, 215, 0, 0.3);
-        }
-        .section-divider {
+
+        .divider-ornament {
             display: flex;
             align-items: center;
             justify-content: center;
-            margin: 28px 0 18px 0;
-            color: #ffd700;
-            font-size: 1.35rem;
-            font-weight: 700;
-            gap: 10px;
+            gap: 12px;
+            margin: 18px auto 24px;
+            max-width: 280px;
+            color: var(--gold-main);
         }
-        .section-divider::before,
-        .section-divider::after {
+
+        .divider-ornament::before,
+        .divider-ornament::after {
             content: "";
             flex: 1;
-            height: 1.5px;
-            background: linear-gradient(90deg, transparent, #e5c158, transparent);
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--gold-main), transparent);
         }
+
+        .invite-message {
+            font-size: 1.05rem;
+            color: var(--text-charcoal);
+            max-width: 520px;
+            margin: 0 auto 28px;
+            padding: 0 8px;
+        }
+
+        .countdown-panel {
+            background: linear-gradient(135deg, #fcf8ee, #f6ebd0);
+            border: 1.5px solid var(--gold-main);
+            border-radius: 20px;
+            padding: 20px 12px;
+            margin-bottom: 30px;
+            box-shadow: inset 0 0 12px rgba(197, 155, 39, 0.1);
+        }
+
+        .countdown-label {
+            color: var(--gold-dark);
+            font-weight: 700;
+            font-size: 1rem;
+            margin-bottom: 14px;
+        }
+
+        .timer-row {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 8px;
+        }
+
+        .timer-box {
+            background: #ffffff;
+            border: 1px solid var(--gold-light);
+            border-radius: 14px;
+            padding: 10px 4px;
+            box-shadow: 0 4px 10px rgba(153, 101, 21, 0.08);
+        }
+
+        .timer-box span {
+            display: block;
+            font-size: 1.45rem;
+            font-weight: 700;
+            color: var(--gold-dark);
+        }
+
+        .timer-box small {
+            font-size: 0.78rem;
+            color: var(--text-muted);
+            font-weight: 600;
+        }
+
+        .details-section {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin-bottom: 32px;
+        }
+
+        .detail-card {
+            background: var(--ivory-bg);
+            border: 1px solid var(--gold-light);
+            border-radius: 15px;
+            padding: 13px 16px;
+            font-size: 1.02rem;
+            box-shadow: 0 3px 8px rgba(0, 0, 0, 0.02);
+        }
+
+        .detail-card strong {
+            color: var(--gold-dark);
+        }
+
+        .artist-banner {
+            background: linear-gradient(135deg, var(--gold-dark), var(--gold-main));
+            color: #ffffff;
+            padding: 14px 16px;
+            border-radius: 16px;
+            font-weight: 700;
+            font-size: 1.02rem;
+            box-shadow: 0 8px 20px rgba(153, 101, 21, 0.25);
+        }
+
+        .album-header {
+            margin: 28px 0 18px;
+        }
+
+        .album-title {
+            color: var(--gold-dark);
+            font-size: 1.35rem;
+            font-weight: 700;
+        }
+
         .photos-grid {
             display: grid;
             grid-template-columns: repeat(2, 1fr);
             gap: 12px;
         }
-        .photo-frame {
-            background: #170306;
-            border: 2px solid #e5c158;
-            border-radius: 14px;
+
+        .photo-item {
+            border: 2px solid var(--gold-main);
+            border-radius: 18px;
+            padding: 4px;
+            background: #ffffff;
+            height: 190px;
+            box-shadow: 0 8px 18px rgba(153, 101, 21, 0.14);
             overflow: hidden;
-            height: 175px;
-            position: relative;
-            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.5);
         }
-        .photo-frame img {
+
+        .photo-item img {
             width: 100%;
             height: 100%;
             object-fit: cover;
+            border-radius: 13px;
             display: block;
         }
-        .footer {
-            margin-top: 26px;
-            padding-top: 15px;
-            border-top: 1px dashed rgba(229, 193, 88, 0.4);
-            color: #f7e39c;
-            font-size: 1.08rem;
+
+        .footer-text {
+            margin-top: 30px;
+            padding-top: 16px;
+            border-top: 1px solid var(--gold-light);
+            font-size: 1.02rem;
+            color: var(--gold-dark);
+            font-weight: 700;
         }
     </style>
 </head>
 <body>
 
-<div class="card">
-    <div class="top-ornament">❖ ❖ ❖</div>
-    <div class="bismillah">بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيمِ</div>
+    <button class="music-btn" id="musicBtn" onclick="toggleMusic()">🎵 مۆزیک</button>
+    <audio id="bgMusic" loop>
+        <source src="music.mp3" type="audio/mpeg">
+    </audio>
 
-    <p class="intro-text">
-        ب کەیفخۆشی و رێزەکا بێ سنوور ڤە، داخوازیا هەوەیێن هێژا دکەین بۆ پشکداریکرن د ئاهەنگا شەهیانا هەردوو گەنجان دا:
-    </p>
+    <div class="wrapper">
+        <div class="invitation-sheet">
+            <div class="crown-icon">♛</div>
+            <div class="bismillah">بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيمِ</div>
+            <div class="sub-title">بانگهێشتا ئاهەنگا هەڤژینیێ</div>
+            
+            <h1 class="couple-names">Rahman &amp; Soraya</h1>
+            <div class="couple-names-ku">رەحمان و سورەیا</div>
 
-    <div class="names-box">
-        <div class="names">رەحمان <span>&amp;</span> سورەیا</div>
-    </div>
+            <div class="divider-ornament">❖</div>
 
-    <div class="info-grid">
-        <div class="info-card">
-            <strong>📅 رێکەفت:</strong> سێشەمب، ٢٩ / ١٢ / ٢٠٢٦
-        </div>
-        <div class="info-card">
-            <strong>⏰ دەمژمێر:</strong> ٥:٠٠ ئێڤاری
-        </div>
-        <div class="info-card">
-            <strong>📍 جهـ:</strong> شێلادزێ - هۆلا نیو ستایل
-        </div>
-        <div class="artist-box">
-            🎤 ب دەنگێ هونەرمەند: عەباس عاشق و گروپێ نیو ستایل
-        </div>
-    </div>
+            <p class="invite-message">
+                ب کەیفخۆشی و شانازی ڤە، داخوازیا هەوەیێن هێژا دکەین بۆ ئامادەبوون د ئاهەنگا شەهیانا مە دا، هاتنا هەوە دێ کەیف و خۆشیا مە تەمام کەت.
+            </p>
 
-    <div class="section-divider">ئەلبووما وێنەیان</div>
+            <div class="countdown-panel">
+                <div class="countdown-label">⏳ دەمێ مای بۆ شەهیانێ</div>
+                <div class="timer-row">
+                    <div class="timer-box">
+                        <span id="days">00</span>
+                        <small>رۆژ</small>
+                    </div>
+                    <div class="timer-box">
+                        <span id="hours">00</span>
+                        <small>دەمژمێر</small>
+                    </div>
+                    <div class="timer-box">
+                        <span id="minutes">00</span>
+                        <small>خولەک</small>
+                    </div>
+                    <div class="timer-box">
+                        <span id="seconds">00</span>
+                        <small>چرکە</small>
+                    </div>
+                </div>
+            </div>
 
-    <div class="photos-grid">
-        <div class="photo-frame">
-            <img id="img1" src="photo1.jpg" alt="وێنێ ١" onerror="tryNextExt(this, 'photo1')">
-        </div>
-        <div class="photo-frame">
-            <img id="img2" src="photo2.jpg" alt="وێنێ ٢" onerror="tryNextExt(this, 'photo2')">
-        </div>
-        <div class="photo-frame">
-            <img id="img3" src="photo3.jpg" alt="وێنێ ٣" onerror="tryNextExt(this, 'photo3')">
-        </div>
-        <div class="photo-frame">
-            <img id="img4" src="photo4.jpg" alt="وێنێ ٤" onerror="tryNextExt(this, 'photo4')">
-        </div>
-    </div>
+            <div class="details-section">
+                <div class="detail-card">
+                    <strong>📅 رێکەفت:</strong> سێشەمب، ٢٩ / ١٢ / ٢٠٢٦
+                </div>
+                <div class="detail-card">
+                    <strong>⏰ دەمژمێر:</strong> ٥:٠٠ ئێڤاری
+                </div>
+                <div class="detail-card">
+                    <strong>📍 جهـ:</strong> شێلادزێ - هۆلا نیو ستایل
+                </div>
+                <div class="artist-banner">
+                    🎤 ب دەنگێ هونەرمەند: عەباس عاشق و گروپێ نیو ستایل
+                </div>
+            </div>
 
-    <div class="footer">
-        هاتنا هەوە دێ بیتە جهێ شانازی و کەیفخۆشیا مە ✨
-    </div>
-</div>
-
-<script>
-    function tryNextExt(img, baseName) {
-        const exts = ['.jpeg', '.png', '.JPG', '.JPEG', '.PNG', '.webp'];
-        let attempt = parseInt(img.dataset.attempt || '0');
-        if (attempt < exts.length) {
-            img.dataset.attempt = attempt + 1;
-            img.src = baseName + exts[attempt];
-        } else {
-            img.parentElement.style.display = 'none';
-        }
-    }
-</script>
-
-</body>
-</html>
