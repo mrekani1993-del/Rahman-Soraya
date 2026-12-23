@@ -12,8 +12,25 @@
 <meta name="twitter:card" content="summary_large_image">
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
-body{background:#0e1116;color:#f3f4f6;font-family:Tahoma,sans-serif;line-height:1.8;padding:15px 10px;display:flex;justify-content:center}
-.card{width:100%;max-width:480px;background:#151921;border:1.5px solid #e5b84b;border-radius:24px;padding:25px 16px;text-align:center;box-shadow:0 15px 40px rgba(0,0,0,.7)}
+body{background:#0e1116;color:#f3f4f6;font-family:Tahoma,sans-serif;line-height:1.8;padding:15px 10px;display:flex;justify-content:center;min-height:100vh}
+
+/* دیزاینا زەرفێ نامێ (Envelope) */
+#env-screen{position:fixed;inset:0;background:radial-gradient(circle,#1c212b 0%,#090b0f 100%);z-index:9999;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:20px;transition:opacity .8s ease,visibility .8s}
+#env-screen.hide{opacity:0;visibility:hidden;pointer-events:none}
+.envelope{width:100%;max-width:340px;height:220px;background:linear-gradient(145deg,#1f2530,#12161d);border:2px solid #e5b84b;border-radius:16px;position:relative;box-shadow:0 20px 50px rgba(0,0,0,.9),0 0 25px rgba(229,184,75,.25);cursor:pointer;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding-bottom:22px;transition:transform .3s}
+.envelope:active{transform:scale(.96)}
+.env-flap{position:absolute;top:0;left:0;width:100%;height:125px;background:linear-gradient(180deg,#2a3240,#181d26);clip-path:polygon(0 0,100% 0,50% 100%);border-bottom:2px solid #e5b84b;transform-origin:top;transition:transform .7s ease;z-index:2}
+.envelope.open .env-flap{transform:rotateX(180deg)}
+.wax-seal{position:absolute;top:85px;width:64px;height:64px;background:radial-gradient(circle,#f7d06b,#b8860b);border:3px solid #fff3c4;border-radius:50%;z-index:3;display:flex;align-items:center;justify-content:center;font-size:1.6rem;box-shadow:0 6px 18px rgba(0,0,0,.7);animation:pulse 1.8s infinite}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.08)}}
+.env-names{font-family:Georgia,serif;color:#f7d06b;font-size:1.35rem;font-weight:700;z-index:1;margin-bottom:4px}
+.env-sub{color:#d1d5db;font-size:.85rem;z-index:1}
+.tap-hint{color:#f7d06b;font-size:1rem;font-weight:700;margin-top:24px;animation:fade 1.5s infinite}
+@keyframes fade{0%,100%{opacity:1}50%{opacity:.4}}
+
+/* دیزاینا داخوازنامێ */
+.card{width:100%;max-width:480px;background:#151921;border:1.5px solid #e5b84b;border-radius:24px;padding:25px 16px;text-align:center;box-shadow:0 15px 40px rgba(0,0,0,.7);display:none;animation:showCard .9s ease forwards}
+@keyframes showCard{from{opacity:0;transform:translateY(25px)}to{opacity:1;transform:translateY(0)}}
 .music-btn{background:rgba(229,184,75,.15);border:1.5px solid #e5b84b;color:#f7d06b;padding:8px 20px;border-radius:30px;font-size:.9rem;font-weight:700;cursor:pointer;margin-bottom:18px}
 .bismillah{font-size:1.05rem;color:#f7d06b;margin-bottom:8px}
 .ring{font-size:2.2rem;margin:6px 0}
@@ -43,9 +60,21 @@ body{background:#0e1116;color:#f3f4f6;font-family:Tahoma,sans-serif;line-height:
 </style>
 </head>
 <body>
-<audio id="aud" autoplay loop><source src="song.mp3" type="audio/mpeg"></audio>
-<div class="card">
-<button class="music-btn" id="mBtn" onclick="playAud()">🎵 دەستپێکرنا سترانێ</button>
+
+<audio id="aud" loop><source src="song.mp3" type="audio/mpeg"></audio>
+
+<div id="env-screen" onclick="openEnvelope()">
+<div class="envelope" id="envBox">
+<div class="env-flap"></div>
+<div class="wax-seal">💍</div>
+<div class="env-names">Rahman &amp; Soraya</div>
+<div class="env-sub">بانگهێشتا ئاهەنگا هەڤژینیێ</div>
+</div>
+<div class="tap-hint">👆 دەستێ خۆ ل سەر زەرفی بدە بۆ ڤەکرنێ</div>
+</div>
+
+<div class="card" id="mainCard">
+<button class="music-btn" id="mBtn" onclick="playAud()">⏸ راوەستاندنا سترانێ</button>
 <div class="bismillah">ب ناڤێ خودایێ مەزن و دلوڤان</div>
 <div class="ring">💍</div>
 <h1 class="title">Rahman &amp;<br>Soraya</h1>
@@ -88,16 +117,22 @@ Rahman &amp; Soraya • 2026/12/29
 <span class="credit">دیزاین: وێنەگر محمد هوره ی</span>
 </div>
 </div>
+
 <script>
 var end=new Date("2026-12-29T17:00:00+03:00").getTime();
 function run(){var n=new Date().getTime(),x=end-n;if(x>0){document.getElementById("d").innerText=Math.floor(x/864e5);document.getElementById("h").innerText=Math.floor(x%864e5/36e5);document.getElementById("m").innerText=Math.floor(x%36e5/6e4);document.getElementById("s").innerText=Math.floor(x%6e4/1e3)}}
 run();setInterval(run,1e3);
-var a=document.getElementById("aud"),b=document.getElementById("mBtn"),started=false;
-function startAuto(){if(!started&&a.paused){a.play().then(function(){started=true;b.innerText="⏸ راوەستاندنا سترانێ"}).catch(function(){})}}
-window.addEventListener("load",startAuto);
-document.addEventListener("touchstart",startAuto,{once:true});
-document.addEventListener("click",startAuto,{once:true});
-function playAud(){if(a.paused){a.play();started=true;b.innerText="⏸ راوەستاندنا سترانێ"}else{a.pause();b.innerText="🎵 دەستپێکرنا سترانێ"}}
+
+var a=document.getElementById("aud"),b=document.getElementById("mBtn");
+function openEnvelope(){
+document.getElementById("envBox").classList.add("open");
+a.play().catch(function(){});
+setTimeout(function(){
+document.getElementById("env-screen").classList.add("hide");
+document.getElementById("mainCard").style.display="block";
+},650);
+}
+function playAud(){if(a.paused){a.play();b.innerText="⏸ راوەستاندنا سترانێ"}else{a.pause();b.innerText="🎵 دەستپێکرنا سترانێ"}}
 </script>
 </body>
 </html>
