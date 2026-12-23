@@ -1,94 +1,342 @@
 <!DOCTYPE html>
 <html lang="ku" dir="rtl">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Rahman &amp; Soraya - بانگهێشتا هەڤژینیێ</title>
-<style>
-:root{--gold:#d4af37;--gold-l:#f3e5ab;--bg:#0b0e14;--card:rgba(20,25,35,.95)}
-*{margin:0;padding:0;box-sizing:border-box}
-body{font-family:Tahoma,Arial,sans-serif;background:var(--bg);color:#f8f9fa;line-height:1.8;text-align:center}
-#intro{position:fixed;inset:0;background:radial-gradient(circle,#161c28,#07090d);z-index:999;display:flex;align-items:center;justify-content:center;padding:20px}
-.frame{border:2px solid var(--gold);padding:35px 25px;border-radius:24px;background:rgba(15,20,30,.92);max-width:420px;width:100%;box-shadow:0 0 35px rgba(212,175,55,.25)}
-.names-en{font-family:Georgia,cursive;font-size:2.6rem;color:var(--gold);margin:12px 0;line-height:1.2}
-.btn-open{margin-top:20px;background:linear-gradient(135deg,#d4af37,#aa8220);color:#0b0e14;border:none;padding:14px 36px;font-size:1.1rem;font-weight:700;border-radius:50px;cursor:pointer}
-.wrap{max-width:600px;margin:0 auto;padding:25px 16px 50px}
-.card{background:var(--card);border:1.5px solid rgba(212,175,55,.45);border-radius:28px;padding:28px 18px;box-shadow:0 20px 50px rgba(0,0,0,.6)}
-.btn-music{background:rgba(212,175,55,.15);border:1px solid var(--gold);color:var(--gold-l);padding:8px 20px;border-radius:50px;font-size:.9rem;cursor:pointer;margin-bottom:15px}
-.photo-box{margin:15px auto 22px;max-width:340px;border-radius:22px;padding:6px;background:linear-gradient(135deg,#d4af37,rgba(212,175,55,.2),#d4af37)}
-.photo-box img{width:100%;display:block;border-radius:17px}
-.div{height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent);margin:22px 0;opacity:.6}
-.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;direction:ltr;margin-top:12px}
-.tbox{background:rgba(11,14,20,.85);border:1px solid rgba(212,175,55,.35);border-radius:14px;padding:10px 4px}
-.tbox span{display:block;font-size:1.4rem;font-weight:700;color:var(--gold)}
-.tbox small{font-size:.75rem;color:#cbd5e1}
-.list{display:flex;flex-direction:column;gap:12px;text-align:right;margin-top:15px}
-.item{background:rgba(255,255,255,.04);border:1px solid rgba(212,175,55,.25);border-radius:16px;padding:14px;display:flex;align-items:center;gap:12px}
-.ico{font-size:1.4rem;background:rgba(212,175,55,.12);width:44px;height:44px;border-radius:12px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
-.item h4{font-size:.8rem;color:var(--gold-l);font-weight:400}
-.item p{font-size:.98rem;font-weight:600}
-.map{display:block;margin-top:12px;background:rgba(212,175,55,.15);color:var(--gold-l);border:1px solid var(--gold);padding:10px;border-radius:50px;text-decoration:none;font-size:.9rem;font-weight:600}
-.promo{background:rgba(212,175,55,.07);border:1px solid rgba(212,175,55,.35);border-radius:18px;padding:18px 14px;margin-top:20px}
-.phones{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:10px}
-.tel{background:rgba(212,175,55,.15);border:1px solid var(--gold);color:var(--gold-l);text-decoration:none;padding:8px 16px;border-radius:12px;font-weight:700;direction:ltr}
-.credit{margin-top:14px;display:inline-block;background:rgba(212,175,55,.15);border:1px solid rgba(212,175,55,.4);padding:7px 18px;border-radius:50px;color:var(--gold-l);font-size:.88rem;font-weight:700}
-</style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rahman & Soraya - بانگهێشتا هەڤژینیێ</title>
+    <link rel="preconnect" href="https://googleapis.com">
+    <link rel="preconnect" href="https://gstatic.com" crossorigin>
+    <link href="https://googleapis.com" rel="stylesheet">
+    <style>
+        :root {
+            --emerald-dark: #0b2b22;
+            --emerald-mid: #134638;
+            --cream-bg: #faf7f0;
+            --cream-card: #ffffff;
+            --gold-primary: #c59b27;
+            --gold-light: #e6c667;
+            --text-dark: #1c2824;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: var(--cream-bg);
+            background-image: radial-gradient(#d8ccb4 0.8px, transparent 0.8px);
+            background-size: 20px 20px;
+            color: var(--text-dark);
+            font-family: 'Noto Kufi Arabic', sans-serif;
+            overflow-x: hidden;
+            line-height: 1.7;
+        }
+
+        #welcome-screen {
+            position: fixed;
+            inset: 0;
+            background: linear-gradient(135deg, var(--emerald-dark), #061a14);
+            z-index: 9999;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 20px;
+            color: var(--cream-bg);
+            transition: opacity 0.8s ease, visibility 0.8s ease;
+        }
+
+        #welcome-screen.hidden {
+            opacity: 0;
+            visibility: hidden;
+        }
+
+        .welcome-frame {
+            border: 2px solid var(--gold-primary);
+            padding: 45px 30px;
+            border-radius: 200px 200px 20px 20px;
+            max-width: 420px;
+            width: 100%;
+            background: rgba(19, 70, 56, 0.35);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.5);
+        }
+
+        .en-names {
+            font-family: 'Great Vibes', cursive;
+            font-size: 3.4rem;
+            color: var(--gold-light);
+            margin: 15px 0;
+            text-shadow: 0 2px 10px rgba(0,0,0,0.4);
+        }
+
+        .open-btn {
+            margin-top: 25px;
+            background: linear-gradient(45deg, var(--gold-primary), var(--gold-light));
+            color: var(--emerald-dark);
+            border: none;
+            padding: 14px 36px;
+            font-size: 1.1rem;
+            font-weight: 700;
+            font-family: 'Noto Kufi Arabic', sans-serif;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 8px 20px rgba(197, 155, 39, 0.4);
+            transition: transform 0.3s ease;
+        }
+
+        .open-btn:hover {
+            transform: scale(1.05);
+        }
+
+        .music-control {
+            position: fixed;
+            top: 18px;
+            left: 18px;
+            z-index: 1000;
+            background: var(--emerald-dark);
+            color: var(--gold-light);
+            border: 1.5px solid var(--gold-primary);
+            padding: 8px 16px;
+            border-radius: 30px;
+            font-family: 'Noto Kufi Arabic', sans-serif;
+            font-size: 0.85rem;
+            cursor: pointer;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+        }
+
+        .container {
+            max-width: 720px;
+            margin: 30px auto;
+            padding: 15px;
+        }
+
+        .royal-card {
+            background: var(--cream-card);
+            border: 2px solid var(--gold-primary);
+            border-radius: 28px;
+            padding: 35px 22px;
+            box-shadow: 0 15px 35px rgba(11, 43, 34, 0.12);
+            text-align: center;
+            position: relative;
+        }
+
+        .bismillah {
+            font-family: 'Amiri', serif;
+            font-size: 1.5rem;
+            color: var(--emerald-mid);
+            margin-bottom: 5px;
+        }
+
+        .main-names {
+            font-family: 'Great Vibes', cursive;
+            font-size: 3.8rem;
+            color: var(--gold-primary);
+            line-height: 1.2;
+            margin: 10px 0 20px;
+        }
+
+        .couple-arch {
+            max-width: 380px;
+            margin: 0 auto 25px;
+            padding: 10px;
+            border: 3px solid var(--gold-primary);
+            border-radius: 200px 200px 20px 20px;
+            background: linear-gradient(180deg, var(--emerald-dark), var(--emerald-mid));
+            box-shadow: 0 12px 28px rgba(11, 43, 34, 0.25);
+        }
+
+        .couple-arch img {
+            width: 100%;
+            height: 440px;
+            object-fit: cover;
+            border-radius: 190px 190px 14px 14px;
+            display: block;
+        }
+
+        .invite-text {
+            font-size: 1.05rem;
+            color: #3a4a44;
+            max-width: 540px;
+            margin: 0 auto 30px;
+        }
+
+        .countdown-box {
+            background: linear-gradient(135deg, var(--emerald-dark), var(--emerald-mid));
+            color: #fff;
+            border-radius: 20px;
+            padding: 22px 15px;
+            margin-bottom: 35px;
+            border: 1.5px solid var(--gold-primary);
+        }
+
+        .countdown-title {
+            color: var(--gold-light);
+            font-size: 1.05rem;
+            margin-bottom: 15px;
+        }
+
+        .timer-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 10px;
+        }
+
+        .time-unit {
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(230, 198, 103, 0.4);
+            border-radius: 14px;
+            padding: 10px 5px;
+        }
+
+        .time-unit span {
+            display: block;
+            font-size: 1.6rem;
+            font-weight: 700;
+            color: var(--gold-light);
+        }
+
+        .time-unit small {
+            font-size: 0.8rem;
+            color: #e2e8e5;
+        }
+
+        .section-heading {
+            font-size: 1.4rem;
+            color: var(--emerald-dark);
+            margin: 30px 0 18px;
+            position: relative;
+            display: inline-block;
+            padding-bottom: 6px;
+            border-bottom: 2px solid var(--gold-primary);
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 16px;
+            margin-bottom: 35px;
+        }
+
+        .gallery-item {
+            background: var(--cream-bg);
+            border: 1.5px solid var(--gold-primary);
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 6px 16px rgba(0,0,0,0.08);
+            transition: transform 0.3s ease;
+        }
+
+        .gallery-item:hover {
+            transform: translateY(-5px);
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+            display: block;
+        }
+
+        .gallery-caption {
+            padding: 10px;
+            font-size: 0.95rem;
+            font-weight: 700;
+            color: var(--emerald-dark);
+            background: #fff;
+        }
+
+        .details-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 15px;
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .detail-card {
+            background: var(--cream-bg);
+            border: 1px solid #dfd3b8;
+            border-radius: 16px;
+            padding: 18px;
+        }
+
+        .detail-card h4 {
+            color: var(--emerald-mid);
+            margin: 6px 0;
+            font-size: 1.05rem;
+        }
+
+        .map-btn {
+            display: inline-block;
+            margin-top: 10px;
+            background: var(--emerald-dark);
+            color: var(--gold-light);
+            text-decoration: none;
+            padding: 8px 18px;
+            border-radius: 25px;
+            font-size: 0.85rem;
+            border: 1px solid var(--gold-primary);
+        }
+
+        .studio-box {
+            background: linear-gradient(135deg, #f5efe2, #efe5cf);
+            border: 1.5px solid var(--gold-primary);
+            border-radius: 20px;
+            padding: 22px;
+            margin-top: 20px;
+        }
+
+        .phone-links {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-top: 12px;
+        }
+
+        .phone-links a {
+            background: var(--emerald-dark);
+            color: #fff;
+            text-decoration: none;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            direction: ltr;
+        }
+
+        footer {
+            margin-top: 28px;
+            padding-top: 18px;
+            border-top: 1px dashed var(--gold-primary);
+            font-size: 0.9rem;
+            color: #556660;
+        }
+
+        @media (max-width: 480px) {
+            .main-names { font-size: 3rem; }
+            .couple-arch img { height: 370px; }
+        }
+    </style>
 </head>
 <body>
-<audio id="song" loop><source src="song.mp3" type="audio/mpeg"></audio>
 
-<div id="intro">
- <div class="frame">
-  <p style="color:var(--gold-l)">بانگهێشتا هەڤژینیێ</p>
-  <h1 class="names-en">Rahman &amp; Soraya</h1>
-  <p style="color:#cbd5e1;font-size:.95rem">ب خێرهاتن بۆ شاهیا هەڤژینیا مە</p>
-  <button type="button" class="btn-open" onclick="document.getElementById('intro').style.display='none';document.getElementById('song').play().catch(()=>{})">ڤەکرنا بانگهێشتێ 💌</button>
- </div>
-</div>
+    <div id="welcome-screen">
+        <div class="welcome-frame">
+            <p style="color: #e6c667; letter-spacing: 1px;">بانگهێشتا هەڤژینیێ</p>
+            <h1 class="en-names">Rahman & Soraya</h1>
+            <p>ب خێرهاتن بۆ شاهیا هەڤژینیا مە</p>
+            <button class="open-btn" onclick="openInvitation()">ڤەکرنا بانگهێشتێ 💌</button>
+        </div>
+    </div>
 
-<div class="wrap">
- <div class="card">
-  <button type="button" class="btn-music" id="mbtn" onclick="let s=document.getElementById('song');if(s.paused){s.play();this.innerText='🔊 راگرتنا موزیکێ'}else{s.pause();this.innerText='🔇 کارپێکرنا موزیکێ'}">🔊 موزیک</button>
-  <p style="color:var(--gold-l)">ب ناڤێ خودایێ مەزن و دلۆڤان</p>
-  <h1 class="names-en" style="font-size:2.3rem">Rahman &amp; Soraya</h1>
-  <div class="photo-box"><img src="couple.jpg" alt="Rahman & Soraya"></div>
-  <p style="color:#cbd5e1;font-size:.95rem">ب خۆشحالیەکا مەزن ڤە هەوە دکەینە مێهڤانێن شاهیا هەڤژینیا خۆ، هاتنا هەوە دێ بیتە جهێ شانازی و دلخۆشیا مە.</p>
-  <div class="div"></div>
-  <p style="color:var(--gold);font-weight:600">دەمێ مای بۆ شاهیێ</p>
-  <div class="grid">
-   <div class="tbox"><span id="d">00</span><small>ڕۆژ</small></div>
-   <div class="tbox"><span id="h">00</span><small>دەمژمێر</small></div>
-   <div class="tbox"><span id="m">00</span><small>خولەک</small></div>
-   <div class="tbox"><span id="s">00</span><small>چرکە</small></div>
-  </div>
-  <div class="div"></div>
-  <h2 style="color:var(--gold);font-size:1.2rem">زانیاریێن شاهیێ</h2>
-  <div class="list">
-   <div class="item"><div class="ico">📅</div><div><h4>ڕێکەفت و ڕۆژ</h4><p>سێشەمبی ، ٢٠٢٦/١٢/٢٩</p></div></div>
-   <div class="item"><div class="ico">⏰</div><div><h4>دەمژمێر</h4><p>٥:٠٠ مەغرب</p></div></div>
-   <div class="item"><div class="ico">📍</div><div><h4>جهێ شاهیێ</h4><p>هۆلا نیوستایل - باژێڕێ شێلادزێ</p></div></div>
-   <a class="map" href="https://google.com" target="_blank">📍 دیتنا جهی ل سەر نەخشێ (Google Maps)</a>
-   <div class="item"><div class="ico">🎤</div><div><h4>ب بەشداریا هونەرمەندان</h4><p>عباس عاشق و محمد عباس</p></div></div>
-   <div class="item"><div class="ico">📸</div><div><h4>وێنەگر</h4><p>نیوستایل گروپ</p></div></div>
-  </div>
-  <div class="promo">
-   <p style="color:var(--gold-l);font-weight:600">✨ ئامادەینە بۆ هەمی ئاهەنگ و شەهیانان ب جوانترین ستایل ✨</p>
-   <p style="font-size:.85rem;color:#cbd5e1;margin-top:6px">ژمارێن وێنەگریێ بۆ پەیوەندیێ:</p>
-   <div class="phones">
-    <a class="tel" href="tel:07504581138">📞 07504581138</a>
-    <a class="tel" href="tel:07514581138">📞 07514581138</a>
-   </div>
-  </div>
-  <div style="margin-top:22px;padding-top:15px;border-top:1px solid rgba(212,175,55,.25);font-size:.85rem;color:#cbd5e1">
-   <p>هاتنا هەوە شاهیا مە خۆشتر دکەت ✨</p>
-   <div class="credit">🎨 دیزاین و وێنەگر: محمد هورەی</div>
-  </div>
- </div>
-</div>
+    <audio id="bg-music" loop>
+        <source src="song.mp3" type="audio/mpeg">
+    </audio>
+    <button id="music-btn" class="music-control" onclick="toggleMusic()">🔊 موزیک</button>
 
-<script>
-const t=new Date("December 29, 2026 17:00:00").getTime();
-setInterval(()=>{const n=Date.now(),df=t-n;if(df>0){document.getElementById('d').innerText=Math.floor(df/864e5);document.getElementById('h').innerText=Math.floor((df%864e5)/36e5);document.getElementById('m').innerText=Math.floor((df%36e5)/6e4);document.getElementById('s').innerText=Math.floor((df%6e4)/1e3)}},1e3);
-</script>
-</body>
-</html>
+    <div class="container">
+        <div class="royal-card">
+            <p class="bismillah">ب ناڤێ خودایێ مەزن و دلۆڤان</p>
