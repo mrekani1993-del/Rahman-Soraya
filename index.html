@@ -208,8 +208,8 @@ body {
         <div style="font-size: 2rem;">💍</div>
         <h1 class="couple-title">Rahman &amp; Soraya</h1>
 
-        <div class="photo-box">
-            <img src="Screenshot_١٤٣٨٥٣_٢٠٢٦١٢٢٣_Gallery.jpg" alt="Rahman & Soraya">
+        <div class="photo-box" id="couple-box">
+            <img id="couple-img" src="couple.jpg" alt="Rahman & Soraya">
         </div>
 
         <p class="welcome-text">ب خێرهاتنا هەوە دکەین بۆ ئاهەنگا مە یا هەڤژینیێ، هاتنا هەوە دێ بیتە جهێ خۆشحالی و شانازیا مە</p>
@@ -278,6 +278,26 @@ body {
 </div>
 
 <script>
+var imgCandidates = [
+    "couple.jpg",
+    "Couple.jpg",
+    "couple.jpeg",
+    "couple.png",
+    "couple.jpg.jpg",
+    "Screenshot_١٤٣٨٥٣_٢٠٢٦١٢٢٣_Gallery.jpg",
+    "Screenshot_١٤٣٨٥٣_٢٠٢٦١٢٢٢_Gallery.jpg"
+];
+var tryIdx = 0;
+var cImg = document.getElementById("couple-img");
+cImg.onerror = function() {
+    tryIdx++;
+    if (tryIdx < imgCandidates.length) {
+        cImg.src = encodeURI(imgCandidates[tryIdx]);
+    } else {
+        document.getElementById("couple-box").style.display = "none";
+    }
+};
+
 var target = new Date("December 29, 2026 17:00:00").getTime();
 setInterval(function() {
     var diff = target - new Date().getTime();
