@@ -14,11 +14,7 @@
             --text-light: #f8f9fa;
             --text-muted: #cbd5e1;
         }
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
         body {
             font-family: Tahoma, Arial, sans-serif;
             background-color: var(--bg-dark);
@@ -92,9 +88,7 @@
             padding: 25px 16px 50px;
             display: none;
         }
-        .container.visible {
-            display: block;
-        }
+        .container.visible { display: block; }
         .main-card {
             background: var(--card-bg);
             border: 1.5px solid rgba(212, 175, 55, 0.45);
@@ -103,9 +97,7 @@
             box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
             text-align: center;
         }
-        .music-bar {
-            margin-bottom: 16px;
-        }
+        .music-bar { margin-bottom: 16px; }
         .music-btn {
             background: rgba(212, 175, 55, 0.15);
             border: 1px solid var(--gold);
@@ -115,11 +107,7 @@
             font-size: 0.9rem;
             cursor: pointer;
         }
-        .bismillah {
-            color: var(--gold-light);
-            font-size: 1.1rem;
-            margin-bottom: 10px;
-        }
+        .bismillah { color: var(--gold-light); font-size: 1.1rem; margin-bottom: 10px; }
         .couple-title {
             font-family: Georgia, serif;
             font-size: 2.3rem;
@@ -152,12 +140,7 @@
             margin: 24px 0;
             opacity: 0.6;
         }
-        .countdown-title {
-            color: var(--gold);
-            font-size: 1.05rem;
-            font-weight: 600;
-            margin-bottom: 15px;
-        }
+        .countdown-title { color: var(--gold); font-size: 1.05rem; font-weight: 600; margin-bottom: 15px; }
         .countdown-grid {
             display: grid;
             grid-template-columns: repeat(4, 1fr);
@@ -170,39 +153,17 @@
             border-radius: 16px;
             padding: 12px 6px;
         }
-        .time-num {
-            display: block;
-            font-size: 1.5rem;
-            font-weight: 700;
-            color: var(--gold);
-        }
-        .time-label {
-            font-size: 0.78rem;
-            color: var(--text-muted);
-        }
-        .section-heading {
-            color: var(--gold);
-            font-size: 1.25rem;
-            font-weight: 700;
-            margin-bottom: 18px;
-        }
-        .info-list {
-            display: flex;
-            flex-direction: column;
-            gap: 14px;
-            text-align: right;
-        }
+        .time-num { display: block; font-size: 1.5rem; font-weight: 700; color: var(--gold); }
+        .time-label { font-size: 0.78rem; color: var(--text-muted); }
+        .section-heading { color: var(--gold); font-size: 1.25rem; font-weight: 700; margin-bottom: 18px; }
+        .info-list { display: flex; flex-direction: column; gap: 14px; text-align: right; }
         .info-item {
             background: rgba(255, 255, 255, 0.04);
             border: 1px solid rgba(212, 175, 55, 0.25);
             border-radius: 18px;
             padding: 15px;
         }
-        .info-header {
-            display: flex;
-            align-items: center;
-            gap: 14px;
-        }
+        .info-header { display: flex; align-items: center; gap: 14px; }
         .info-icon {
             font-size: 1.5rem;
             background: rgba(212, 175, 55, 0.12);
@@ -214,16 +175,8 @@
             justify-content: center;
             flex-shrink: 0;
         }
-        .info-content h4 {
-            font-size: 0.82rem;
-            color: var(--gold-light);
-            font-weight: 400;
-        }
-        .info-content p {
-            font-size: 1rem;
-            font-weight: 600;
-            color: var(--text-light);
-        }
+        .info-content h4 { font-size: 0.82rem; color: var(--gold-light); font-weight: 400; }
+        .info-content p { font-size: 1rem; font-weight: 600; color: var(--text-light); }
         .map-btn {
             display: block;
             text-align: center;
@@ -245,19 +198,8 @@
             margin-top: 22px;
             text-align: center;
         }
-        .promo-text {
-            color: var(--gold-light);
-            font-size: 0.98rem;
-            font-weight: 600;
-            margin-bottom: 14px;
-        }
-        .phones-container {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 10px;
-            justify-content: center;
-            margin-top: 10px;
-        }
+        .promo-text { color: var(--gold-light); font-size: 0.98rem; font-weight: 600; margin-bottom: 14px; }
+        .phones-container { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin-top: 10px; }
         .phone-link {
             background: rgba(212, 175, 55, 0.15);
             border: 1px solid var(--gold);
@@ -290,31 +232,6 @@
     </style>
 </head>
 <body>
-
     <audio id="wedding-song" loop>
         <source src="song.mp3" type="audio/mpeg">
     </audio>
-
-    <div id="intro-screen">
-        <div class="intro-frame">
-            <p style="color: var(--gold-light); font-size: 1rem;">بانگهێشتا هەڤژینیێ</p>
-            <h1 class="names-english">Rahman &amp; Soraya</h1>
-            <p style="color: var(--text-muted); font-size: 0.95rem;">ب خێرهاتن بۆ شاهیا هەڤژینیا مە</p>
-            <button class="open-btn" onclick="openCard()">ڤەکرنا بانگهێشتێ 💌</button>
-        </div>
-    </div>
-
-    <div class="container" id="main-container">
-        <div class="main-card">
-            <div class="music-bar">
-                <button class="music-btn" id="music-btn" onclick="toggleMusic()">🔊 راگرتنا موزیکێ</button>
-            </div>
-
-            <p class="bismillah">ب ناڤێ خودایێ مەزن و دلۆڤان</p>
-            <h1 class="couple-title">Rahman &amp; Soraya</h1>
-
-            <div class="couple-photo-wrapper">
-                <img src="couple.jpg" alt="Rahman & Soraya">
-            </div>
-
-            <p class="welcome-text">
